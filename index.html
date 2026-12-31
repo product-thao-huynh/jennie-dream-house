@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -8,27 +9,32 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fff8f2;color:#503c59;font:18px system-ui,sans-serif}
-button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:18px;padding:15px;background:#e8d9f7;min-height:48px}
-button:disabled{opacity:.6}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:20px;padding:15px;background:#e8d9f7;min-height:56px}
+button:disabled{opacity:.55}
 button:focus-visible{outline:3px solid #80539c}
-header{display:flex;align-items:center;justify-content:space-between;padding:16px;background:#f9e5f2;gap:8px}
-header b{font-size:20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px;background:#f9e5f2;gap:8px}
+header b{font-size:clamp(15px,3vw,25px)}
 main{max-width:1100px;margin:auto;padding:20px}
 h1{font-size:clamp(28px,5vw,46px);margin:8px 0}
 h2{margin:10px 0}
 p{line-height:1.5}
-.hero{background:linear-gradient(120deg,#f6d7e9,#e6d9fa);border-radius:28px;padding:24px;display:flex;align-items:center;gap:12px}
+.hero{background:linear-gradient(120deg,#f6d7e9,#e6d9fa);border-radius:28px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .hero svg{width:160px;max-width:36%}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:20px 0}
-.tile{background:var(--c);border:2px solid #fff;box-shadow:0 5px 0 #76588a18;display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px}
+.tile{background:var(--c);border:2px solid white;box-shadow:0 5px 0 #76588a18;display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px;min-height:145px}
 .tile svg{width:100px;height:100px}
 .small{font-size:13px;color:#66566f}
 .panel{background:white;border-radius:26px;padding:22px;margin:16px 0;box-shadow:0 4px 20px #76588a12}
 .choices{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:24px 0}
-.choice{min-width:85px;min-height:85px;font-size:28px;background:#f8e1ee}
-.choice svg{width:70px;height:70px;display:block;margin:auto}
+.choice{min-width:85px;min-height:85px;font-size:40px;background:#f8e1ee}
+.choice svg{width:75px;height:75px;display:block;margin:auto}
 .controls{display:flex;gap:8px;flex-wrap:wrap}
+.tool{display:inline-flex;align-items:center;justify-content:center;width:60px;height:60px;padding:12px;background:#eee0fa;border:2px solid white;box-shadow:0 3px 0 #76588a20}
+.tool svg{width:32px;height:32px}
 .primary{background:#80539c;color:white}
+.prompt{display:flex;align-items:center;gap:12px;background:#f5e8fa;padding:12px;border-radius:22px}
+.prompt h2{font-size:18px}
+.prompt .tool{flex-shrink:0}
 .notice{background:#fff0d4;padding:12px;border-radius:12px;font-size:14px}
 .bar{height:14px;background:#eee6f1;border-radius:12px;overflow:hidden}
 .bar span{display:block;height:100%;background:#75b69a}
@@ -36,28 +42,28 @@ p{line-height:1.5}
 .metric b{display:block;font-size:30px}
 input{font:inherit;padding:12px;border:1px solid #baa7c5;border-radius:12px;max-width:100%}
 footer{text-align:center;padding:20px;font-size:12px;color:#76647e}
+#audioStatus{font-size:13px;color:#805479}
+#feedback{min-height:30px}
 @media(max-width:500px){
 main{padding:12px}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .tile{padding:12px}
 .tile svg{width:75px;height:75px}
 .hero{padding:16px}
-header b{font-size:16px}
-header button{font-size:14px;padding:10px}
+header .controls{flex-wrap:nowrap}
+header .tool{width:48px;height:56px;padding:8px}
 }
 </style>
 </head>
 <body>
 <header>
 <b>Jennie's Dream House</b>
-<div class="controls">
-<button onclick="home()">Nhà</button>
-<button onclick="parent()">Góc mẹ</button>
-</div>
+<div class="controls" id="nav"></div>
 </header>
 <main id="app"></main>
-<footer>Prototype v0.1 · Chỉ dữ liệu giả lập</footer>
+<footer>Prototype v0.2 · Chỉ dữ liệu giả lập</footer>
 <script>
+'use strict';
 const app=document.getElementById('app');
 const icons={
 house:`<path d="M12 45 50 8 88 45V90H12Z" fill="#fff0d8"/>
@@ -92,30 +98,76 @@ cup:`<path d="M20 20H72L65 85H28Z" fill="#9ac8e5"/>
 <path d="M72 32Q100 30 88 58L69 63" fill="none" stroke="#78a8cb" stroke-width="7"/>`
 };
 const svg=k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${icons[k]||icons.book}</svg>`;
+const paths={
+home:'M3 11 12 3 21 11V21H15V15H9V21H3Z',
+audio:'M3 9H7L12 4V20L7 15H3Z M16 8Q21 12 16 16 M19 5Q26 12 19 19',
+mute:'M3 9H7L12 4V20L7 15H3Z M16 9L22 15 M22 9L16 15',
+help:'M8 8Q8 3 12 3Q17 3 17 8Q17 11 12 13V15 M12 20H12.1',
+skip:'M4 4 16 12 4 20Z M20 4V20',
+pause:'M8 5V19 M16 5V19',
+next:'M4 12H20 M13 5L20 12 13 19',
+play:'M7 3 21 12 7 21Z',
+lock:'M6 10V7A6 6 0 0 1 18 7V10 M4 10H20V22H4Z'
+};
+const glyph=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[k]}"/></svg>`;
+const tool=(id,k,label)=>`<button class="tool" id="${id}" aria-label="${label}" title="${label}">${glyph(k)}</button>`;
 const games=[
 {id:'G03',name:'Tiệm chữ',icon:'book',color:'#e8dcf8',skill:'TV03',q:[
-['Tìm chữ A',['A','O','M'],0],
-['Tìm chữ M',['O','M','A'],1]]},
+['Con hãy tìm chữ A nhé!',['A','O','M'],0],
+['Con hãy tìm chữ M nhé!',['O','M','A'],1]]},
 {id:'G01',name:'Bếp Jennie',icon:'pot',color:'#fbe5c8',skill:'TO02',q:[
-['Có bao nhiêu quả táo?',['2','3','4'],1,3],
+['Con đếm xem có bao nhiêu quả táo nhé!',['2','3','4'],1,3],
 ['Có bao nhiêu quả táo?',['1','2','3'],1,2]]},
 {id:'G04',name:'Truyện tranh',icon:'book',color:'#dce9fa',skill:'TV02',q:[
-['Rửa quả, cắt quả, ăn quả. Việc nào trước?',['Rửa quả','Ăn quả','Cắt quả'],0]]},
+['Rửa quả, cắt quả, ăn quả. Việc nào trước?',['🚿🍎','😋🍎','🔪🍎'],0]]},
 {id:'G05',name:'Nhà thiết kế',icon:'art',color:'#dcefe3',skill:'TO09',q:[
-['Chọn hình tròn',['●','■','▲'],0],
-['Chọn hình vuông',['▲','●','■'],2]]},
+['Con hãy chọn hình tròn.',['●','■','▲'],0],
+['Con hãy chọn hình vuông.',['▲','●','■'],2]]},
 {id:'EG02',name:'Little Chef',icon:'apple',color:'#fbe3df',skill:'EN-L01',q:[
-['Show me the apple',['apple','banana','cup'],0],
-['Show me the cup',['banana','cup','apple'],1]]},
+['Show me the apple.',['apple','banana','cup'],0],
+['Show me the cup.',['banana','cup','apple'],1]]},
 {id:'EG01',name:'Doll Shop',icon:'dress',color:'#f5d5e8',skill:'EN-S03',observe:true,q:[
 ['What do you want?',['dress','cup','apple'],0]]},
 {id:'EG04',name:'Dance Party',icon:'dance',color:'#e0e1fa',skill:'EN-L02',observe:true,q:[
-['Clap your hands!',['Con đã thử','Con muốn nghỉ'],0]]}
+['Clap your hands!',['👏','⏸'],0]]}
 ];
 let g,idx=0,hinted=false,answered=false,events=[],session='',op='',unlocked=false,timer;
+let muted=false,utterance=null,audioToken=0;
 const uid=()=>window.crypto?.randomUUID?.()||Math.random().toString(36).slice(2);
 function silence(){
+audioToken++;
 if('speechSynthesis' in window)speechSynthesis.cancel();
+utterance=null;
+}
+function say(text,lang='vi-VN'){
+silence();
+if(muted)return;
+const status=document.getElementById('audioStatus');
+if(!('speechSynthesis' in window)){
+if(status)status.textContent='Thiết bị chưa hỗ trợ giọng đọc.';
+return;
+}
+const token=audioToken;
+const u=new SpeechSynthesisUtterance(text);
+utterance=u;
+u.lang=lang;
+u.rate=.8;
+const voices=speechSynthesis.getVoices();
+const voice=voices.find(v=>v.lang.toLowerCase()===lang.toLowerCase())||
+voices.find(v=>v.lang.toLowerCase().startsWith(lang.slice(0,2)));
+if(voice)u.voice=voice;
+else if(voices.length){
+if(status)status.textContent='Thiếu giọng đọc '+lang+'.';
+return;
+}
+u.onerror=()=>{
+if(token===audioToken&&status)
+status.textContent='Chưa phát được. Bấm loa để nghe lại.';
+};
+u.onstart=()=>{
+if(token===audioToken&&status)status.textContent='';
+};
+speechSynthesis.speak(u);
 }
 function lock(){
 unlocked=false;
@@ -124,69 +176,71 @@ clearTimeout(timer);
 function home(){
 lock();silence();
 app.innerHTML=`<section class="hero">
-<div><div class="small">NGÔI NHÀ MƠ ƯỚC</div>
-<h1>Chào Jennie!</h1>
-<p>Con muốn khám phá phòng nào?</p></div>
+<div><h1>Chào Jennie!</h1>
+${tool('welcome','audio','Nghe lời chào')}
+<p id="audioStatus"></p></div>
 ${svg('house')}</section>
 <div class="grid">${games.map((x,i)=>`
 <button class="tile" style="--c:${x.color}" onclick="start(${i})">
-${svg(x.icon)}<strong>${x.name}</strong>
-<span class="small">Chọn để chơi</span></button>`).join('')}</div>
-<button onclick="rest()">Con muốn nghỉ</button>`;
+${svg(x.icon)}<strong>${x.name}</strong></button>`).join('')}</div>
+${tool('rest','pause','Nghỉ')}`;
+document.getElementById('welcome').onclick=()=>say('Chào Jennie! Con muốn chơi ở phòng nào?');
+document.getElementById('rest').onclick=rest;
 }
 function rest(){
 lock();silence();
 app.innerHTML=`<section class="panel">
 <h1>Hẹn gặp lại nhé!</h1>
-<p>Con có thể nghỉ bao lâu tùy thích.</p>
-<button onclick="home()">Về nhà</button></section>`;
+${tool('back','home','Về nhà')}
+<p id="audioStatus"></p></section>`;
+document.getElementById('back').onclick=home;
+say('Con nghỉ một chút nhé!');
 }
 function start(i){
+lock();
 g=games[i];idx=0;session=uid();newQ();
 }
 function newQ(){
-hinted=false;answered=false;op=uid();render();
+hinted=false;answered=false;op=uid();render();speak();
 }
 function speak(){
-if(!('speechSynthesis' in window)){
-document.getElementById('feedback').textContent='Mẹ có thể đọc hướng dẫn giúp con.';
-return;
-}
-silence();
-let u=new SpeechSynthesisUtterance(g.q[idx][0]);
-u.lang=g.id.startsWith('EG')?'en-US':'vi-VN';
-u.rate=.8;
-speechSynthesis.speak(u);
+say(g.q[idx][0],g.id.startsWith('EG')?'en-US':'vi-VN');
 }
 function render(){
 const q=g.q[idx];
 app.innerHTML=`<section class="panel">
 <div class="small">${g.name} · ${idx+1}/${g.q.length}</div>
-<h2>${q[0]}</h2>
+<div class="prompt">
+${tool('audio','audio','Nghe lại')}
+<h2>${q[0]}</h2></div>
+<p id="audioStatus" role="status"></p>
 ${q[3]?`<div class="choices">${Array.from({length:q[3]},()=>`<div style="width:65px">${svg('apple')}</div>`).join('')}</div>`:''}
 <div class="choices">${q[1].map((x,i)=>`
 <button class="choice" onclick="answer(${i})" aria-label="${x}">
 ${icons[x]?svg(x):x}</button>`).join('')}</div>
 <p id="feedback" aria-live="polite"></p>
 <div class="controls">
-<button onclick="speak()">Nghe hướng dẫn</button>
-<button id="hint" onclick="help()">Con cần giúp</button>
-<button id="skip" onclick="skip()">Bỏ qua</button>
-<button onclick="stop()">Nghỉ</button>
+${tool('hint','help','Giúp con')}
+${tool('skip','skip','Bỏ qua')}
+${tool('stop','pause','Nghỉ')}
 </div></section>`;
+document.getElementById('audio').onclick=speak;
+document.getElementById('hint').onclick=help;
+document.getElementById('skip').onclick=skip;
+document.getElementById('stop').onclick=stop;
 }
 function help(){
 if(answered)return;
 hinted=true;
-document.getElementById('feedback').textContent='Con có thể nghe lại hoặc nhờ mẹ giúp.';
-speak();
+document.getElementById('feedback').textContent='Con có thể nhờ mẹ giúp.';
+say('Con có thể nhờ mẹ giúp nhé.');
 }
 function record(outcome){
 events.push({
 synthetic:true,event_id:uid(),session_id:session,
 opportunity_id:op,
 local_date:new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'}),
-activity_id:g.id,activity_version:'0.1',
+activity_id:g.id,activity_version:'0.2',
 skill_id:g.skill,attempt_index:1,phase:'initial',
 support_level:hinted?'light':'none',
 outcome:outcome,
@@ -202,22 +256,24 @@ record(g.observe?'not_observed':i===q[2]?'correct':'incorrect');
 document.querySelectorAll('.choice').forEach(b=>b.disabled=true);
 document.getElementById('skip').disabled=true;
 document.getElementById('hint').disabled=true;
-document.getElementById('feedback').textContent=
-g.observe?'Cảm ơn con đã thử!':
+const msg=g.observe?'Cảm ơn con đã thử!':
 i===q[2]?'Con đã tìm được rồi!':
 'Cảm ơn con đã thử. Mình xem lại cùng mẹ nhé.';
+document.getElementById('feedback').textContent=msg;
+say(msg);
 const b=document.createElement('button');
-b.textContent='Tiếp tục';
-b.className='primary';
+b.innerHTML=glyph('next');
+b.setAttribute('aria-label','Tiếp tục');
+b.className='tool primary';
 b.onclick=next;
 document.getElementById('feedback').after(b);
 }
 function skip(){
 if(answered)return;
-record('skipped');next();
+answered=true;record('skipped');next();
 }
 function stop(){
-if(!answered)record('skipped');
+if(!answered){answered=true;record('skipped')}
 rest();
 }
 function next(){
@@ -225,11 +281,13 @@ silence();
 if(++idx<g.q.length){newQ();return;}
 app.innerHTML=`<section class="panel">
 <h1>Con đã khám phá xong!</h1>
-<p>Con muốn nghỉ hay chọn trò khác?</p>
 <div class="controls">
-<button onclick="home()">Về nhà</button>
-<button onclick="rest()">Nghỉ</button>
-</div></section>`;
+${tool('back','home','Về nhà')}
+${tool('rest','pause','Nghỉ')}
+</div><p id="audioStatus"></p></section>`;
+document.getElementById('back').onclick=home;
+document.getElementById('rest').onclick=rest;
+say('Con đã khám phá xong! Con muốn nghỉ hay về nhà chọn trò khác?');
 }
 function parent(){
 silence();
@@ -294,8 +352,24 @@ function clearDemo(){
 if(!unlocked)return;
 events=[];dashboard();
 }
+document.getElementById('nav').innerHTML=
+tool('home','home','Về nhà')+
+tool('mute','audio','Tắt tiếng')+
+tool('parent','lock','Góc mẹ');
+document.getElementById('home').onclick=home;
+document.getElementById('parent').onclick=parent;
+document.getElementById('mute').onclick=()=>{
+muted=!muted;silence();
+const b=document.getElementById('mute');
+b.innerHTML=glyph(muted?'mute':'audio');
+b.setAttribute('aria-label',muted?'Bật tiếng':'Tắt tiếng');
+if(!muted&&document.getElementById('audio'))speak();
+};
 document.addEventListener('visibilitychange',()=>{
-if(document.hidden&&unlocked)home();
+if(document.hidden){
+silence();
+if(unlocked)home();
+}
 });
 home();
 </script>
