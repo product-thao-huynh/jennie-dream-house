@@ -1,29 +1,303 @@
 <!DOCTYPE html>
 <html lang="vi">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f9e5f2">
 <title>Jennie's Dream House</title>
 <style>
-body {
-  background: #fff0f7;
-  color: #805479;
-  font-family: system-ui, sans-serif;
-  text-align: center;
-  padding: 40px 20px;
-}
-button {
-  background: #dccaf5;
-  color: #654480;
-  border: none;
-  border-radius: 20px;
-  padding: 20px;
-  font-size: 20px;
+*{box-sizing:border-box}
+body{margin:0;background:#fff8f2;color:#503c59;font:18px system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:18px;padding:15px;background:#e8d9f7;min-height:48px}
+button:disabled{opacity:.6}
+button:focus-visible{outline:3px solid #80539c}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px;background:#f9e5f2;gap:8px}
+header b{font-size:20px}
+main{max-width:1100px;margin:auto;padding:20px}
+h1{font-size:clamp(28px,5vw,46px);margin:8px 0}
+h2{margin:10px 0}
+p{line-height:1.5}
+.hero{background:linear-gradient(120deg,#f6d7e9,#e6d9fa);border-radius:28px;padding:24px;display:flex;align-items:center;gap:12px}
+.hero svg{width:160px;max-width:36%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:20px 0}
+.tile{background:var(--c);border:2px solid #fff;box-shadow:0 5px 0 #76588a18;display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px}
+.tile svg{width:100px;height:100px}
+.small{font-size:13px;color:#66566f}
+.panel{background:white;border-radius:26px;padding:22px;margin:16px 0;box-shadow:0 4px 20px #76588a12}
+.choices{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:24px 0}
+.choice{min-width:85px;min-height:85px;font-size:28px;background:#f8e1ee}
+.choice svg{width:70px;height:70px;display:block;margin:auto}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+.primary{background:#80539c;color:white}
+.notice{background:#fff0d4;padding:12px;border-radius:12px;font-size:14px}
+.bar{height:14px;background:#eee6f1;border-radius:12px;overflow:hidden}
+.bar span{display:block;height:100%;background:#75b69a}
+.metric{background:#f3edf9;border-radius:18px;padding:18px}
+.metric b{display:block;font-size:30px}
+input{font:inherit;padding:12px;border:1px solid #baa7c5;border-radius:12px;max-width:100%}
+footer{text-align:center;padding:20px;font-size:12px;color:#76647e}
+@media(max-width:500px){
+main{padding:12px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile{padding:12px}
+.tile svg{width:75px;height:75px}
+.hero{padding:16px}
+header b{font-size:16px}
+header button{font-size:14px;padding:10px}
 }
 </style>
-<h1>Jennie's Dream House</h1>
-<h2>Chào Jennie!</h2>
-<p>Ngôi nhà mơ ước của con</p>
-<button onclick="this.textContent='Kết nối thành công!'">
-Bắt đầu khám phá
-</button>
+</head>
+<body>
+<header>
+<b>Jennie's Dream House</b>
+<div class="controls">
+<button onclick="home()">Nhà</button>
+<button onclick="parent()">Góc mẹ</button>
+</div>
+</header>
+<main id="app"></main>
+<footer>Prototype v0.1 · Chỉ dữ liệu giả lập</footer>
+<script>
+const app=document.getElementById('app');
+const icons={
+house:`<path d="M12 45 50 8 88 45V90H12Z" fill="#fff0d8"/>
+<path d="M3 46 50 3 97 46" stroke="#c780b2" stroke-width="12" stroke-linejoin="round" fill="none"/>
+<rect x="40" y="58" width="20" height="32" rx="5" fill="#b49ad9"/>
+<rect x="20" y="48" width="14" height="15" rx="3" fill="#a8d4e9"/>
+<rect x="66" y="48" width="14" height="15" rx="3" fill="#a8d4e9"/>`,
+dress:`<path d="M35 12 45 20Q50 27 55 20L65 12 80 32 65 43 60 36 59 48 82 83Q50 94 18 83L41 48 40 36 35 43 20 32Z" fill="#d984b5"/>
+<path d="M41 48H59" stroke="#fff3dc" stroke-width="7"/>
+<path d="M50 53 37 46V61ZM50 53 63 46V61Z" fill="#f5ce80"/>`,
+pot:`<path d="M15 40H85L76 80Q50 91 24 80Z" fill="#d98e95"/>
+<ellipse cx="50" cy="40" rx="35" ry="10" fill="#f8c9ca"/>
+<path d="M15 43H5M85 43H95M32 28Q20 17 32 7M50 28Q38 17 50 7M68 28Q56 17 68 7" stroke="#a96b80" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+book:`<path d="M8 23Q30 12 50 28Q70 12 92 23V81Q70 70 50 86Q30 70 8 81Z" fill="#aa8ed1"/>
+<path d="M15 19Q35 15 50 29Q65 15 85 19V72Q65 68 50 81Q35 68 15 72Z" fill="#fff4d9"/>
+<path d="M50 29V81M23 35H39M23 46H39M60 35H77M60 46H77" stroke="#b49acb" stroke-width="3"/>`,
+art:`<path d="M85 25C60 3 12 12 10 48S45 94 60 74 51 57 70 54 96 43 85 25Z" fill="#efc38b"/>
+<circle cx="30" cy="32" r="9" fill="#d47fa8"/>
+<circle cx="52" cy="24" r="9" fill="#9b86d4"/>
+<circle cx="25" cy="55" r="9" fill="#7ebda5"/>
+<path d="M53 81 83 22" stroke="#9873b5" stroke-width="8" stroke-linecap="round"/>`,
+dance:`<rect x="8" y="13" width="84" height="74" rx="10" fill="#c9b5eb"/>
+<path d="M8 13H92V25H8ZM8 25Q42 40 27 87H8ZM92 25Q58 40 73 87H92Z" fill="#cf81ad"/>
+<path d="M48 33V67L70 60V26Z" fill="#fff0b6"/>
+<ellipse cx="40" cy="68" rx="11" ry="7" fill="#fff0b6"/>
+<ellipse cx="62" cy="61" rx="11" ry="7" fill="#fff0b6"/>`,
+apple:`<path d="M50 28C9 4 4 65 30 83Q50 94 70 83C96 65 91 4 50 28Z" fill="#e57579"/>
+<path d="M50 28Q45 12 55 7" stroke="#805c47" stroke-width="5" fill="none"/>
+<path d="M52 20Q80 0 78 18Q65 30 52 20" fill="#83b78a"/>`,
+banana:`<path d="M15 25Q35 83 83 24L89 30Q70 100 30 77Q9 61 15 25Z" fill="#f5ce65" stroke="#c99d4d" stroke-width="3"/>`,
+cup:`<path d="M20 20H72L65 85H28Z" fill="#9ac8e5"/>
+<path d="M72 32Q100 30 88 58L69 63" fill="none" stroke="#78a8cb" stroke-width="7"/>`
+};
+const svg=k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${icons[k]||icons.book}</svg>`;
+const games=[
+{id:'G03',name:'Tiệm chữ',icon:'book',color:'#e8dcf8',skill:'TV03',q:[
+['Tìm chữ A',['A','O','M'],0],
+['Tìm chữ M',['O','M','A'],1]]},
+{id:'G01',name:'Bếp Jennie',icon:'pot',color:'#fbe5c8',skill:'TO02',q:[
+['Có bao nhiêu quả táo?',['2','3','4'],1,3],
+['Có bao nhiêu quả táo?',['1','2','3'],1,2]]},
+{id:'G04',name:'Truyện tranh',icon:'book',color:'#dce9fa',skill:'TV02',q:[
+['Rửa quả, cắt quả, ăn quả. Việc nào trước?',['Rửa quả','Ăn quả','Cắt quả'],0]]},
+{id:'G05',name:'Nhà thiết kế',icon:'art',color:'#dcefe3',skill:'TO09',q:[
+['Chọn hình tròn',['●','■','▲'],0],
+['Chọn hình vuông',['▲','●','■'],2]]},
+{id:'EG02',name:'Little Chef',icon:'apple',color:'#fbe3df',skill:'EN-L01',q:[
+['Show me the apple',['apple','banana','cup'],0],
+['Show me the cup',['banana','cup','apple'],1]]},
+{id:'EG01',name:'Doll Shop',icon:'dress',color:'#f5d5e8',skill:'EN-S03',observe:true,q:[
+['What do you want?',['dress','cup','apple'],0]]},
+{id:'EG04',name:'Dance Party',icon:'dance',color:'#e0e1fa',skill:'EN-L02',observe:true,q:[
+['Clap your hands!',['Con đã thử','Con muốn nghỉ'],0]]}
+];
+let g,idx=0,hinted=false,answered=false,events=[],session='',op='',unlocked=false,timer;
+const uid=()=>window.crypto?.randomUUID?.()||Math.random().toString(36).slice(2);
+function silence(){
+if('speechSynthesis' in window)speechSynthesis.cancel();
+}
+function lock(){
+unlocked=false;
+clearTimeout(timer);
+}
+function home(){
+lock();silence();
+app.innerHTML=`<section class="hero">
+<div><div class="small">NGÔI NHÀ MƠ ƯỚC</div>
+<h1>Chào Jennie!</h1>
+<p>Con muốn khám phá phòng nào?</p></div>
+${svg('house')}</section>
+<div class="grid">${games.map((x,i)=>`
+<button class="tile" style="--c:${x.color}" onclick="start(${i})">
+${svg(x.icon)}<strong>${x.name}</strong>
+<span class="small">Chọn để chơi</span></button>`).join('')}</div>
+<button onclick="rest()">Con muốn nghỉ</button>`;
+}
+function rest(){
+lock();silence();
+app.innerHTML=`<section class="panel">
+<h1>Hẹn gặp lại nhé!</h1>
+<p>Con có thể nghỉ bao lâu tùy thích.</p>
+<button onclick="home()">Về nhà</button></section>`;
+}
+function start(i){
+g=games[i];idx=0;session=uid();newQ();
+}
+function newQ(){
+hinted=false;answered=false;op=uid();render();
+}
+function speak(){
+if(!('speechSynthesis' in window)){
+document.getElementById('feedback').textContent='Mẹ có thể đọc hướng dẫn giúp con.';
+return;
+}
+silence();
+let u=new SpeechSynthesisUtterance(g.q[idx][0]);
+u.lang=g.id.startsWith('EG')?'en-US':'vi-VN';
+u.rate=.8;
+speechSynthesis.speak(u);
+}
+function render(){
+const q=g.q[idx];
+app.innerHTML=`<section class="panel">
+<div class="small">${g.name} · ${idx+1}/${g.q.length}</div>
+<h2>${q[0]}</h2>
+${q[3]?`<div class="choices">${Array.from({length:q[3]},()=>`<div style="width:65px">${svg('apple')}</div>`).join('')}</div>`:''}
+<div class="choices">${q[1].map((x,i)=>`
+<button class="choice" onclick="answer(${i})" aria-label="${x}">
+${icons[x]?svg(x):x}</button>`).join('')}</div>
+<p id="feedback" aria-live="polite"></p>
+<div class="controls">
+<button onclick="speak()">Nghe hướng dẫn</button>
+<button id="hint" onclick="help()">Con cần giúp</button>
+<button id="skip" onclick="skip()">Bỏ qua</button>
+<button onclick="stop()">Nghỉ</button>
+</div></section>`;
+}
+function help(){
+if(answered)return;
+hinted=true;
+document.getElementById('feedback').textContent='Con có thể nghe lại hoặc nhờ mẹ giúp.';
+speak();
+}
+function record(outcome){
+events.push({
+synthetic:true,event_id:uid(),session_id:session,
+opportunity_id:op,
+local_date:new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'}),
+activity_id:g.id,activity_version:'0.1',
+skill_id:g.skill,attempt_index:1,phase:'initial',
+support_level:hinted?'light':'none',
+outcome:outcome,
+response_mode:g.observe?'parent_required':'selection',
+context:'app',observer:'app',schema_version:'1.1'
+});
+}
+function answer(i){
+if(answered)return;
+answered=true;
+const q=g.q[idx];
+record(g.observe?'not_observed':i===q[2]?'correct':'incorrect');
+document.querySelectorAll('.choice').forEach(b=>b.disabled=true);
+document.getElementById('skip').disabled=true;
+document.getElementById('hint').disabled=true;
+document.getElementById('feedback').textContent=
+g.observe?'Cảm ơn con đã thử!':
+i===q[2]?'Con đã tìm được rồi!':
+'Cảm ơn con đã thử. Mình xem lại cùng mẹ nhé.';
+const b=document.createElement('button');
+b.textContent='Tiếp tục';
+b.className='primary';
+b.onclick=next;
+document.getElementById('feedback').after(b);
+}
+function skip(){
+if(answered)return;
+record('skipped');next();
+}
+function stop(){
+if(!answered)record('skipped');
+rest();
+}
+function next(){
+silence();
+if(++idx<g.q.length){newQ();return;}
+app.innerHTML=`<section class="panel">
+<h1>Con đã khám phá xong!</h1>
+<p>Con muốn nghỉ hay chọn trò khác?</p>
+<div class="controls">
+<button onclick="home()">Về nhà</button>
+<button onclick="rest()">Nghỉ</button>
+</div></section>`;
+}
+function parent(){
+silence();
+if(unlocked){dashboard();return;}
+app.innerHTML=`<section class="panel">
+<h2>Khu vực phụ huynh</h2>
+<p class="notice">Mã PIN demo: 2468. Đây không phải khóa bảo mật thật.</p>
+<form id="gate">
+<input id="pin" type="password" inputmode="numeric" placeholder="Nhập mã PIN" required>
+<button class="primary">Mở</button>
+</form><p id="err"></p></section>`;
+document.getElementById('gate').onsubmit=e=>{
+e.preventDefault();
+if(document.getElementById('pin').value==='2468'){
+unlocked=true;
+timer=setTimeout(home,300000);
+dashboard();
+}else document.getElementById('err').textContent='Mã chưa đúng.';
+};
+}
+function dashboard(){
+if(!unlocked){parent();return;}
+const valid=events.filter(e=>['correct','incorrect'].includes(e.outcome));
+const n=valid.filter(e=>e.outcome==='correct'&&e.support_level==='none').length;
+app.innerHTML=`<h1>Góc của mẹ</h1>
+<p class="notice">Chỉ số demo, không phản ánh năng lực thật của Jennie.</p>
+<div class="grid">
+<div class="metric"><b>${events.length}</b>Lượt thử demo</div>
+<div class="metric"><b>${valid.length?n+'/'+valid.length:'N/A'}</b>Đúng độc lập / lượt hợp lệ</div>
+<div class="metric"><b>14 ngày</b>Discovery dự kiến</div>
+</div>
+<section class="panel"><h2>Lịch khám phá</h2>
+<div class="grid">${[1,3,5,8,10,12,14].map((d,i)=>`
+<div class="metric"><b>${d}</b>
+${['Tiệm chữ','Bếp','Little Chef','Truyện','Thiết kế','Doll Shop','F tổng hợp'][i]}</div>`).join('')}</div>
+<h2>Infographic minh họa</h2>
+${['Tiếng Việt','Toán','Tiếng Anh'].map((s,i)=>`
+<p>${s} · dữ liệu giả ${[3,2,1][i]}/10</p>
+<div class="bar"><span style="width:${[30,20,10][i]}%"></span></div>`).join('')}
+<p class="small">Không dùng biểu đồ giả để đánh giá bé.</p>
+</section>
+<div class="controls">
+<button onclick="exportDemo()">Xuất JSON demo</button>
+<button onclick="clearDemo()">Xóa lượt thử</button>
+<button onclick="home()">Khóa</button>
+</div>
+<p class="small">Đồng bộ Drive chưa bật. Chính sách 90 ngày chi tiết, 12 tháng tổng hợp chưa được thực thi.</p>`;
+}
+function exportDemo(){
+if(!unlocked)return;
+const blob=new Blob([JSON.stringify({
+synthetic:true,schema_version:'1.1',
+exported_at:new Date().toISOString(),events
+},null,2)],{type:'application/json'});
+const a=document.createElement('a');
+a.href=URL.createObjectURL(blob);
+a.download='Jennie_DEMO.json';
+a.click();
+setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function clearDemo(){
+if(!unlocked)return;
+events=[];dashboard();
+}
+document.addEventListener('visibilitychange',()=>{
+if(document.hidden&&unlocked)home();
+});
+home();
+</script>
+</body>
 </html>
