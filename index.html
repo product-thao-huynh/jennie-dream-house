@@ -1,377 +1,65 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f9e5f2"><title>Jennie's Dream House</title><style>
+*{box-sizing:border-box}body{margin:0;background:#fff8f2;color:#503c59;font:18px system-ui,sans-serif}button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:18px;padding:15px 22px;background:#e8d9f7;min-height:48px}button:focus-visible{outline:3px solid #704b94}header{display:flex;align-items:center;justify-content:space-between;padding:20px 5%;background:#f9e5f2}header b{font-size:clamp(18px,3vw,28px)}main{max-width:1100px;margin:auto;padding:24px}h1{font-size:clamp(28px,5vw,48px);margin:8px 0}h2{margin:8px 0}p{line-height:1.5}.hero{background:linear-gradient(120deg,#f6d7e9,#e6d9fa);border-radius:30px;padding:28px;display:flex;align-items:center;justify-content:space-between;gap:15px}.hero svg{width:190px;max-width:35%}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin:24px 0}.tile{background:var(--c);border:2px solid #ffffffaa;box-shadow:0 5px 0 #76588a18;text-align:left;padding:20px;display:flex;flex-direction:column;align-items:center;gap:8px}.tile svg{width:100px;height:100px}.tile strong{font-size:20px}.small{font-size:14px;color:#66566f}.panel{background:white;border-radius:26px;padding:24px;margin:16px 0;box-shadow:0 4px 20px #76588a12}.choices{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:24px 0}.choice{min-width:110px;min-height:100px;font-size:32px;background:#f8e1ee}.choice svg{width:78px;height:78px;display:block;margin:auto}.controls{display:flex;gap:10px;flex-wrap:wrap}.primary{background:#80539c;color:white}.notice{background:#fff0d4;padding:12px;border-radius:12px;font-size:14px}.bar{height:14px;background:#eee6f1;border-radius:12px;overflow:hidden}.bar span{display:block;height:100%;background:#75b69a}.metric{background:#f3edf9;border-radius:18px;padding:20px}.metric b{display:block;font-size:32px}input{font:inherit;padding:12px;border:1px solid #baa7c5;border-radius:12px;max-width:100%}footer{text-align:center;padding:20px;font-size:13px;color:#76647e}@media(max-width:500px){main{padding:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{padding:12px}.tile svg{width:70px;height:70px}.hero{padding:18px}header{padding:12px}.choice{min-width:85px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f9e5f2">
-<title>Jennie's Dream House</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#fff8f2;color:#503c59;font:18px system-ui,sans-serif}
-button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:20px;padding:15px;background:#e8d9f7;min-height:56px}
-button:disabled{opacity:.55}
-button:focus-visible{outline:3px solid #80539c}
-header{display:flex;align-items:center;justify-content:space-between;padding:12px;background:#f9e5f2;gap:8px}
-header b{font-size:clamp(15px,3vw,25px)}
-main{max-width:1100px;margin:auto;padding:20px}
-h1{font-size:clamp(28px,5vw,46px);margin:8px 0}
-h2{margin:10px 0}
-p{line-height:1.5}
-.hero{background:linear-gradient(120deg,#f6d7e9,#e6d9fa);border-radius:28px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.hero svg{width:160px;max-width:36%}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:20px 0}
-.tile{background:var(--c);border:2px solid white;box-shadow:0 5px 0 #76588a18;display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px;min-height:145px}
-.tile svg{width:100px;height:100px}
-.small{font-size:13px;color:#66566f}
-.panel{background:white;border-radius:26px;padding:22px;margin:16px 0;box-shadow:0 4px 20px #76588a12}
-.choices{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:24px 0}
-.choice{min-width:85px;min-height:85px;font-size:40px;background:#f8e1ee}
-.choice svg{width:75px;height:75px;display:block;margin:auto}
-.controls{display:flex;gap:8px;flex-wrap:wrap}
-.tool{display:inline-flex;align-items:center;justify-content:center;width:60px;height:60px;padding:12px;background:#eee0fa;border:2px solid white;box-shadow:0 3px 0 #76588a20}
-.tool svg{width:32px;height:32px}
-.primary{background:#80539c;color:white}
-.prompt{display:flex;align-items:center;gap:12px;background:#f5e8fa;padding:12px;border-radius:22px}
-.prompt h2{font-size:18px}
-.prompt .tool{flex-shrink:0}
-.notice{background:#fff0d4;padding:12px;border-radius:12px;font-size:14px}
-.bar{height:14px;background:#eee6f1;border-radius:12px;overflow:hidden}
-.bar span{display:block;height:100%;background:#75b69a}
-.metric{background:#f3edf9;border-radius:18px;padding:18px}
-.metric b{display:block;font-size:30px}
-input{font:inherit;padding:12px;border:1px solid #baa7c5;border-radius:12px;max-width:100%}
-footer{text-align:center;padding:20px;font-size:12px;color:#76647e}
-#audioStatus{font-size:13px;color:#805479}
-#feedback{min-height:30px}
-@media(max-width:500px){
-main{padding:12px}
-.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.tile{padding:12px}
-.tile svg{width:75px;height:75px}
-.hero{padding:16px}
-header .controls{flex-wrap:nowrap}
-header .tool{width:48px;height:56px;padding:8px}
-}
-</style>
-</head>
-<body>
-<header>
-<b>Jennie's Dream House</b>
-<div class="controls" id="nav"></div>
-</header>
-<main id="app"></main>
-<footer>Prototype v0.2 · Chỉ dữ liệu giả lập</footer>
-<script>
-'use strict';
-const app=document.getElementById('app');
-const icons={
-house:`<path d="M12 45 50 8 88 45V90H12Z" fill="#fff0d8"/>
-<path d="M3 46 50 3 97 46" stroke="#c780b2" stroke-width="12" stroke-linejoin="round" fill="none"/>
-<rect x="40" y="58" width="20" height="32" rx="5" fill="#b49ad9"/>
-<rect x="20" y="48" width="14" height="15" rx="3" fill="#a8d4e9"/>
-<rect x="66" y="48" width="14" height="15" rx="3" fill="#a8d4e9"/>`,
-dress:`<path d="M35 12 45 20Q50 27 55 20L65 12 80 32 65 43 60 36 59 48 82 83Q50 94 18 83L41 48 40 36 35 43 20 32Z" fill="#d984b5"/>
-<path d="M41 48H59" stroke="#fff3dc" stroke-width="7"/>
-<path d="M50 53 37 46V61ZM50 53 63 46V61Z" fill="#f5ce80"/>`,
-pot:`<path d="M15 40H85L76 80Q50 91 24 80Z" fill="#d98e95"/>
-<ellipse cx="50" cy="40" rx="35" ry="10" fill="#f8c9ca"/>
-<path d="M15 43H5M85 43H95M32 28Q20 17 32 7M50 28Q38 17 50 7M68 28Q56 17 68 7" stroke="#a96b80" stroke-width="5" fill="none" stroke-linecap="round"/>`,
-book:`<path d="M8 23Q30 12 50 28Q70 12 92 23V81Q70 70 50 86Q30 70 8 81Z" fill="#aa8ed1"/>
-<path d="M15 19Q35 15 50 29Q65 15 85 19V72Q65 68 50 81Q35 68 15 72Z" fill="#fff4d9"/>
-<path d="M50 29V81M23 35H39M23 46H39M60 35H77M60 46H77" stroke="#b49acb" stroke-width="3"/>`,
-art:`<path d="M85 25C60 3 12 12 10 48S45 94 60 74 51 57 70 54 96 43 85 25Z" fill="#efc38b"/>
-<circle cx="30" cy="32" r="9" fill="#d47fa8"/>
-<circle cx="52" cy="24" r="9" fill="#9b86d4"/>
-<circle cx="25" cy="55" r="9" fill="#7ebda5"/>
-<path d="M53 81 83 22" stroke="#9873b5" stroke-width="8" stroke-linecap="round"/>`,
-dance:`<rect x="8" y="13" width="84" height="74" rx="10" fill="#c9b5eb"/>
-<path d="M8 13H92V25H8ZM8 25Q42 40 27 87H8ZM92 25Q58 40 73 87H92Z" fill="#cf81ad"/>
-<path d="M48 33V67L70 60V26Z" fill="#fff0b6"/>
-<ellipse cx="40" cy="68" rx="11" ry="7" fill="#fff0b6"/>
-<ellipse cx="62" cy="61" rx="11" ry="7" fill="#fff0b6"/>`,
-apple:`<path d="M50 28C9 4 4 65 30 83Q50 94 70 83C96 65 91 4 50 28Z" fill="#e57579"/>
-<path d="M50 28Q45 12 55 7" stroke="#805c47" stroke-width="5" fill="none"/>
-<path d="M52 20Q80 0 78 18Q65 30 52 20" fill="#83b78a"/>`,
-banana:`<path d="M15 25Q35 83 83 24L89 30Q70 100 30 77Q9 61 15 25Z" fill="#f5ce65" stroke="#c99d4d" stroke-width="3"/>`,
-cup:`<path d="M20 20H72L65 85H28Z" fill="#9ac8e5"/>
-<path d="M72 32Q100 30 88 58L69 63" fill="none" stroke="#78a8cb" stroke-width="7"/>`
-};
+.tool{display:inline-flex;align-items:center;justify-content:center;min-width:60px;min-height:60px;padding:12px;background:#eee0fa;border:2px solid white;box-shadow:0 3px 0 #76588a20}.tool svg{width:32px;height:32px}.tile{min-height:145px}.prompt{display:flex;align-items:center;gap:12px;background:#f5e8fa;padding:16px;border-radius:22px}.prompt h2{font-size:18px}.choices .choice{font-size:42px}.choices .choice svg{width:80px;height:80px}.feedback{min-height:32px}.audioStatus{font-size:13px;color:#805479}.startscreen{text-align:center;padding:30px}.startscreen svg{width:150px}.startscreen .tool{width:90px;height:90px}.startscreen .tool svg{width:48px;height:48px}header{gap:8px}header .controls{flex-wrap:nowrap}header b{font-size:clamp(15px,3vw,25px)}
+ .prompt>div:first-child svg{width:100%;display:block}.rabbit-eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}.rabbit-happy .prompt>div:first-child{animation:hop .55s ease 2}.rabbit-speaking .prompt>div:first-child{animation:talk .6s ease infinite alternate}@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}@keyframes hop{50%{transform:translateY(-8px)}}@keyframes talk{to{transform:rotate(3deg)}}@media(prefers-reduced-motion:reduce){.rabbit-eye,.rabbit-happy .prompt>div:first-child,.rabbit-speaking .prompt>div:first-child{animation:none}} body{background:radial-gradient(ellipse at top,#fce8f4,transparent 65%),#fff8f2}header{background:#fff7fc;border-bottom:1px solid #eed9ed}.hero{min-height:220px;box-shadow:0 8px 24px #a17bb51a}.hero svg{width:220px;max-width:45%}.tile{border:3px solid #fff;box-shadow:0 5px 0 #c9b5d6,0 9px 20px #a17bb51a;min-height:165px}.tile:active,.tool:active,.choice:active{transform:translateY(2px)}.tile svg{filter:drop-shadow(0 3px 2px #76588a20)}.prompt{background:linear-gradient(110deg,#fbe6f2,#eee4fa)}.prompt>div:first-child{width:110px!important}.mouth-talk{display:none}.rabbit-speaking .mouth-rest{display:none}.rabbit-speaking .mouth-talk{display:block;transform-box:fill-box;transform-origin:center;animation:mouth .23s ease infinite alternate}.ear-left,.ear-right{transform-box:fill-box;transform-origin:bottom center}.rabbit-speaking .ear-left,.rabbit-speaking .ear-right{animation:ear .8s ease infinite alternate}.rabbit-happy .ear-left,.rabbit-happy .ear-right{animation:ear .3s ease 4 alternate}.rabbit-care .prompt>div:first-child{transform:rotate(-6deg)}.rabbit-curious .ear-right{transform:rotate(12deg)}.rabbit-speaking .hero>svg{animation:talk .6s ease infinite alternate}@keyframes mouth{to{transform:scaleY(.35)}}@keyframes ear{to{transform:rotate(8deg)}}@media(prefers-reduced-motion:reduce){.mouth-talk,.ear-left,.ear-right,.rabbit-speaking .hero>svg{animation:none!important}.rabbit-care .prompt>div:first-child,.rabbit-curious .ear-right{transform:none}}.reportrow{display:grid;grid-template-columns:1fr auto;gap:8px;margin:16px 0}.track{grid-column:1/-1;height:12px;background:#eee5f3;border-radius:20px;overflow:hidden}.track i{display:block;height:100%;background:#9072ba;border-radius:20px}@media(max-width:480px){header{padding:10px;gap:6px;flex-wrap:wrap}main{padding:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{padding:10px;min-width:0}.hero{padding:14px}.choice{max-width:100%;min-width:64px}.controls{flex-wrap:wrap}select{max-width:100%;font:inherit;margin:8px 0} } </style><header><b>Jennie's Dream House</b><div class="controls"><button id="home" aria-label="Vá» nhÃ ">â</button><button id="mute" aria-label="Táº¯t tiáº¿ng">âª</button><button id="parent" aria-label="GÃ³c máº¹">â</button></div></header><div class="notice" role="status">Báº¢N TEST â chá» ngÆ°á»i lá»n thao tÃ¡c thá»­. KhÃ´ng dÃ¹ng Äá» ÄÃ¡nh giÃ¡ tráº».</div><main id="app"><section class="panel"><h2>Äang má» trÃ² chÆ¡iâ¦</h2><p>Náº¿u mÃ n hÃ¬nh nÃ y khÃ´ng Äá»i, hÃ£y má» trang báº±ng Safari qua GitHub Pages.</p></section></main><noscript><p>JavaScript chÆ°a ÄÆ°á»£c báº­t.</p></noscript><footer>v1.0 TEST Â· NgÆ°á»i lá»n kiá»m thá»­ Â· KhÃ´ng lÆ°u hoáº·c gá»­i dá»¯ liá»u</footer><script>window.addEventListener("error",function(){var a=document.getElementById("app");if(a){var p=document.createElement("p");p.textContent="CÃ³ lá»i khi cháº¡y app. HÃ£y gá»­i áº£nh mÃ n hÃ¬nh cho E.";p.setAttribute("role","alert");a.prepend(p);}});</script><script>'use strict';
+const app=document.querySelector('#app');
+const icons={dress:'<path d="M35 12 45 20Q50 27 55 20L65 12 80 32 65 43 60 36 59 48 82 83Q50 94 18 83L41 48 40 36 35 43 20 32Z" fill="#d984b5"/><path d="M41 48H59" stroke="#fff3dc" stroke-width="7"/><path d="M50 53 37 46V61ZM50 53 63 46V61Z" fill="#f5ce80"/>',pot:'<path d="M15 40H85L76 80Q50 91 24 80Z" fill="#d98e95"/><ellipse cx="50" cy="40" rx="35" ry="10" fill="#f8c9ca"/><path d="M15 43H5M85 43H95M32 28Q20 17 32 7M50 28Q38 17 50 7M68 28Q56 17 68 7" stroke="#a96b80" stroke-width="5" fill="none" stroke-linecap="round"/>',book:'<path d="M8 23Q30 12 50 28Q70 12 92 23V81Q70 70 50 86Q30 70 8 81Z" fill="#aa8ed1"/><path d="M15 19Q35 15 50 29Q65 15 85 19V72Q65 68 50 81Q35 68 15 72Z" fill="#fff4d9"/><path d="M50 29V81M23 35H39M23 46H39M60 35H77M60 46H77" stroke="#b49acb" stroke-width="3"/>',art:'<path d="M85 25C60 3 12 12 10 48S45 94 60 74 51 57 70 54 96 43 85 25Z" fill="#efc38b"/><circle cx="30" cy="32" r="9" fill="#d47fa8"/><circle cx="52" cy="24" r="9" fill="#9b86d4"/><circle cx="25" cy="55" r="9" fill="#7ebda5"/><path d="M53 81 83 22" stroke="#9873b5" stroke-width="8" stroke-linecap="round"/>',dance:'<rect x="8" y="13" width="84" height="74" rx="10" fill="#c9b5eb"/><path d="M8 13H92V25H8ZM8 25Q42 40 27 87H8ZM92 25Q58 40 73 87H92Z" fill="#cf81ad"/><path d="M48 33V67L70 60V26Z" fill="#fff0b6"/><ellipse cx="40" cy="68" rx="11" ry="7" fill="#fff0b6"/><ellipse cx="62" cy="61" rx="11" ry="7" fill="#fff0b6"/>',apple:'<path d="M50 28C9 4 4 65 30 83Q50 94 70 83C96 65 91 4 50 28Z" fill="#e57579"/><path d="M50 28Q45 12 55 7" stroke="#805c47" stroke-width="5" fill="none"/><path d="M52 20Q80 0 78 18Q65 30 52 20" fill="#83b78a"/>',banana:'<path d="M15 25Q35 83 83 24L89 30Q70 100 30 77Q9 61 15 25Z" fill="#f5ce65" stroke="#c99d4d" stroke-width="3"/>',cup:'<path d="M20 20H72L65 85H28Z" fill="#9ac8e5"/><path d="M72 32Q100 30 88 58L69 63" fill="none" stroke="#78a8cb" stroke-width="7"/>',house:'<path d="M12 45 50 8 88 45V90H12Z" fill="#fff0d8"/><path d="M3 46 50 3 97 46" stroke="#c780b2" stroke-width="12" stroke-linejoin="round" fill="none"/><rect x="40" y="58" width="20" height="32" rx="5" fill="#b49ad9"/><rect x="20" y="48" width="14" height="15" rx="3" fill="#a8d4e9"/><rect x="66" y="48" width="14" height="15" rx="3" fill="#a8d4e9"/>'};
 const svg=k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${icons[k]||icons.book}</svg>`;
-const paths={
-home:'M3 11 12 3 21 11V21H15V15H9V21H3Z',
-audio:'M3 9H7L12 4V20L7 15H3Z M16 8Q21 12 16 16 M19 5Q26 12 19 19',
-mute:'M3 9H7L12 4V20L7 15H3Z M16 9L22 15 M22 9L16 15',
-help:'M8 8Q8 3 12 3Q17 3 17 8Q17 11 12 13V15 M12 20H12.1',
-skip:'M4 4 16 12 4 20Z M20 4V20',
-pause:'M8 5V19 M16 5V19',
-next:'M4 12H20 M13 5L20 12 13 19',
-play:'M7 3 21 12 7 21Z',
-lock:'M6 10V7A6 6 0 0 1 18 7V10 M4 10H20V22H4Z'
-};
+const games=[{id:'G03',name:'Tiá»m chá»¯',icon:'book',color:'#e8dcf8',skill:'TV03',q:[['Jennie tÃ¬m chá»¯ A nha!',['A','O','M'],0],['Jennie tÃ¬m chá»¯ M nha!',['O','M','A'],1]]},{id:'G01',name:'Báº¿p Jennie',icon:'pot',color:'#fbe5c8',skill:'TO02',q:[['CÃ³ bao nhiÃªu quáº£ tÃ¡o?',['2','3','4'],1,'apple',3],['CÃ³ bao nhiÃªu quáº£ tÃ¡o?',['1','2','3'],1,'apple',2]]},{id:'G04',name:'Truyá»n tranh',icon:'book',color:'#dce9fa',skill:'TV02',q:[['Jennie nghe Thá» ká»: rá»­a quáº£, cáº¯t quáº£, Än quáº£. Viá»c nÃ o trÆ°á»c?',['ð¿ð','ðð','ðªð'],0]]},{id:'G05',name:'NhÃ  thiáº¿t káº¿',icon:'art',color:'#dcefe3',skill:'TO09',q:[['Jennie chá»n hÃ¬nh trÃ²n nha!',['â','â ','â²'],0],['Jennie chá»n hÃ¬nh vuÃ´ng nha!',['â²','â','â '],2]]},{id:'EG02',name:'Little Chef',icon:'apple',color:'#fbe3df',skill:'EN-L01',q:[['Show me the apple',['apple','banana','cup'],0],['Show me the cup',['banana','cup','apple'],1]]},{id:'EG01',name:'Doll Shop',icon:'dress',color:'#f5d5e8',skill:'EN-S03',observe:true,q:[['What do you want?',['dress','cup','apple'],0]]},{id:'EG04',name:'Dance Party',icon:'dance',color:'#e0e1fa',skill:'EN-L02',observe:true,q:[['Clap your hands!',['ð','â¸'],0]]}];
+let g,idx=0,hinted=false,session='',op='',events=[],unlocked=false,timer;const uid=()=>crypto.randomUUID?.()||Math.random().toString(36).slice(2);const mock=[{skill:'TV03',outcome:'correct',support_level:'none'},{skill:'TO02',outcome:'correct',support_level:'light'},{skill:'EN-L01',outcome:'incorrect',support_level:'none'}];
+const STORE='jdh06-demo', AUTH='jdh06-auth';let storageOK=true;const memory=new Map();function read(k,d){return memory.has(k)?JSON.parse(memory.get(k)):d}function write(k,v){memory.set(k,JSON.stringify(v));return true}events=read(STORE,[]).filter(e=>e.synthetic===true&&Date.parse(e.recorded_at)>Date.now()-90*86400000);write(STORE,events);let device=read('jdh06-device',null)||uid();write('jdh06-device',device);let started=0,failures=read('jdh-auth-fail',0),blocked=read('jdh-auth-block',0);async function digest(password,salt){const enc=new TextEncoder();const key=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveBits']);const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new Uint8Array(salt),iterations:600000,hash:'SHA-256'},key,256);return Array.from(new Uint8Array(bits)).join(',')}
+const paths={home:'M3 11 12 3 21 11V21H15V15H9V21H3Z',audio:'M3 9H7L12 4V20L7 15H3Z M16 8Q21 12 16 16 M19 5Q26 12 19 19',mute:'M3 9H7L12 4V20L7 15H3Z M16 9L22 15 M22 9L16 15',help:'M8 8Q8 3 12 3Q17 3 17 8Q17 11 12 13V15 M12 20H12.1',skip:'M4 4 16 12 4 20Z M20 4V20',pause:'M8 5V19 M16 5V19',next:'M4 12H20 M13 5L20 12 13 19',play:'M7 3 21 12 7 21Z',lock:'M6 10V7A6 6 0 0 1 18 7V10 M4 10H20V22H4Z'};
 const glyph=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[k]}"/></svg>`;
 const tool=(id,k,label)=>`<button class="tool" id="${id}" aria-label="${label}" title="${label}">${glyph(k)}</button>`;
-const games=[
-{id:'G03',name:'Tiệm chữ',icon:'book',color:'#e8dcf8',skill:'TV03',q:[
-['Con hãy tìm chữ A nhé!',['A','O','M'],0],
-['Con hãy tìm chữ M nhé!',['O','M','A'],1]]},
-{id:'G01',name:'Bếp Jennie',icon:'pot',color:'#fbe5c8',skill:'TO02',q:[
-['Con đếm xem có bao nhiêu quả táo nhé!',['2','3','4'],1,3],
-['Có bao nhiêu quả táo?',['1','2','3'],1,2]]},
-{id:'G04',name:'Truyện tranh',icon:'book',color:'#dce9fa',skill:'TV02',q:[
-['Rửa quả, cắt quả, ăn quả. Việc nào trước?',['🚿🍎','😋🍎','🔪🍎'],0]]},
-{id:'G05',name:'Nhà thiết kế',icon:'art',color:'#dcefe3',skill:'TO09',q:[
-['Con hãy chọn hình tròn.',['●','■','▲'],0],
-['Con hãy chọn hình vuông.',['▲','●','■'],2]]},
-{id:'EG02',name:'Little Chef',icon:'apple',color:'#fbe3df',skill:'EN-L01',q:[
-['Show me the apple.',['apple','banana','cup'],0],
-['Show me the cup.',['banana','cup','apple'],1]]},
-{id:'EG01',name:'Doll Shop',icon:'dress',color:'#f5d5e8',skill:'EN-S03',observe:true,q:[
-['What do you want?',['dress','cup','apple'],0]]},
-{id:'EG04',name:'Dance Party',icon:'dance',color:'#e0e1fa',skill:'EN-L02',observe:true,q:[
-['Clap your hands!',['👏','⏸'],0]]}
-];
-let g,idx=0,hinted=false,answered=false,events=[],session='',op='',unlocked=false,timer;
-let muted=false,utterance=null,audioToken=0;
-const uid=()=>window.crypto?.randomUUID?.()||Math.random().toString(36).slice(2);
-function silence(){
-audioToken++;
-if('speechSynthesis' in window)speechSynthesis.cancel();
-utterance=null;
-}
-function say(text,lang='vi-VN'){
-silence();
-if(muted)return;
-const status=document.getElementById('audioStatus');
-if(!('speechSynthesis' in window)){
-if(status)status.textContent='Thiết bị chưa hỗ trợ giọng đọc.';
-return;
-}
-const token=audioToken;
-const u=new SpeechSynthesisUtterance(text);
-utterance=u;
-u.lang=lang;
-u.rate=.8;
-const voices=speechSynthesis.getVoices();
-const voice=voices.find(v=>v.lang.toLowerCase()===lang.toLowerCase())||
-voices.find(v=>v.lang.toLowerCase().startsWith(lang.slice(0,2)));
-if(voice)u.voice=voice;
-else if(voices.length){
-if(status)status.textContent='Thiếu giọng đọc '+lang+'.';
-return;
-}
-u.onerror=()=>{
-if(token===audioToken&&status)
-status.textContent='Chưa phát được. Bấm loa để nghe lại.';
-};
-u.onstart=()=>{
-if(token===audioToken&&status)status.textContent='';
-};
-speechSynthesis.speak(u);
-}
-function lock(){
-unlocked=false;
-clearTimeout(timer);
-}
-function home(){
-lock();silence();
-app.innerHTML=`<section class="hero">
-<div><h1>Chào Jennie!</h1>
-${tool('welcome','audio','Nghe lời chào')}
-<p id="audioStatus"></p></div>
-${svg('house')}</section>
-<div class="grid">${games.map((x,i)=>`
-<button class="tile" style="--c:${x.color}" onclick="start(${i})">
-${svg(x.icon)}<strong>${x.name}</strong></button>`).join('')}</div>
-${tool('rest','pause','Nghỉ')}`;
-document.getElementById('welcome').onclick=()=>say('Chào Jennie! Con muốn chơi ở phòng nào?');
-document.getElementById('rest').onclick=rest;
-}
-function rest(){
-lock();silence();
-app.innerHTML=`<section class="panel">
-<h1>Hẹn gặp lại nhé!</h1>
-${tool('back','home','Về nhà')}
-<p id="audioStatus"></p></section>`;
-document.getElementById('back').onclick=home;
-say('Con nghỉ một chút nhé!');
-}
-function start(i){
-lock();
-g=games[i];idx=0;session=uid();newQ();
-}
-function newQ(){
-hinted=false;answered=false;op=uid();render();speak();
-}
-function speak(){
-say(g.q[idx][0],g.id.startsWith('EG')?'en-US':'vi-VN');
-}
-function render(){
-const q=g.q[idx];
-app.innerHTML=`<section class="panel">
-<div class="small">${g.name} · ${idx+1}/${g.q.length}</div>
-<div class="prompt">
-${tool('audio','audio','Nghe lại')}
-<h2>${q[0]}</h2></div>
-<p id="audioStatus" role="status"></p>
-${q[3]?`<div class="choices">${Array.from({length:q[3]},()=>`<div style="width:65px">${svg('apple')}</div>`).join('')}</div>`:''}
-<div class="choices">${q[1].map((x,i)=>`
-<button class="choice" onclick="answer(${i})" aria-label="${x}">
-${icons[x]?svg(x):x}</button>`).join('')}</div>
-<p id="feedback" aria-live="polite"></p>
-<div class="controls">
-${tool('hint','help','Giúp con')}
-${tool('skip','skip','Bỏ qua')}
-${tool('stop','pause','Nghỉ')}
-</div></section>`;
-document.getElementById('audio').onclick=speak;
-document.getElementById('hint').onclick=help;
-document.getElementById('skip').onclick=skip;
-document.getElementById('stop').onclick=stop;
-}
-function help(){
-if(answered)return;
-hinted=true;
-document.getElementById('feedback').textContent='Con có thể nhờ mẹ giúp.';
-say('Con có thể nhờ mẹ giúp nhé.');
-}
-function record(outcome){
-events.push({
-synthetic:true,event_id:uid(),session_id:session,
-opportunity_id:op,
-local_date:new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'}),
-activity_id:g.id,activity_version:'0.2',
-skill_id:g.skill,attempt_index:1,phase:'initial',
-support_level:hinted?'light':'none',
-outcome:outcome,
-response_mode:g.observe?'parent_required':'selection',
-context:'app',observer:'app',schema_version:'1.1'
-});
-}
-function answer(i){
-if(answered)return;
-answered=true;
-const q=g.q[idx];
-record(g.observe?'not_observed':i===q[2]?'correct':'incorrect');
-document.querySelectorAll('.choice').forEach(b=>b.disabled=true);
-document.getElementById('skip').disabled=true;
-document.getElementById('hint').disabled=true;
-const msg=g.observe?'Cảm ơn con đã thử!':
-i===q[2]?'Con đã tìm được rồi!':
-'Cảm ơn con đã thử. Mình xem lại cùng mẹ nhé.';
-document.getElementById('feedback').textContent=msg;
-say(msg);
-const b=document.createElement('button');
-b.innerHTML=glyph('next');
-b.setAttribute('aria-label','Tiếp tục');
-b.className='tool primary';
-b.onclick=next;
-document.getElementById('feedback').after(b);
-}
-function skip(){
-if(answered)return;
-answered=true;record('skipped');next();
-}
-function stop(){
-if(!answered){answered=true;record('skipped')}
-rest();
-}
-function next(){
-silence();
-if(++idx<g.q.length){newQ();return;}
-app.innerHTML=`<section class="panel">
-<h1>Con đã khám phá xong!</h1>
-<div class="controls">
-${tool('back','home','Về nhà')}
-${tool('rest','pause','Nghỉ')}
-</div><p id="audioStatus"></p></section>`;
-document.getElementById('back').onclick=home;
-document.getElementById('rest').onclick=rest;
-say('Con đã khám phá xong! Con muốn nghỉ hay về nhà chọn trò khác?');
-}
-function parent(){
-silence();
-if(unlocked){dashboard();return;}
-app.innerHTML=`<section class="panel">
-<h2>Khu vực phụ huynh</h2>
-<p class="notice">Mã PIN demo: 2468. Đây không phải khóa bảo mật thật.</p>
-<form id="gate">
-<input id="pin" type="password" inputmode="numeric" placeholder="Nhập mã PIN" required>
-<button class="primary">Mở</button>
-</form><p id="err"></p></section>`;
-document.getElementById('gate').onsubmit=e=>{
-e.preventDefault();
-if(document.getElementById('pin').value==='2468'){
-unlocked=true;
-timer=setTimeout(home,300000);
-dashboard();
-}else document.getElementById('err').textContent='Mã chưa đúng.';
-};
-}
-function dashboard(){
-if(!unlocked){parent();return;}
-const valid=events.filter(e=>['correct','incorrect'].includes(e.outcome));
-const n=valid.filter(e=>e.outcome==='correct'&&e.support_level==='none').length;
-app.innerHTML=`<h1>Góc của mẹ</h1>
-<p class="notice">Chỉ số demo, không phản ánh năng lực thật của Jennie.</p>
-<div class="grid">
-<div class="metric"><b>${events.length}</b>Lượt thử demo</div>
-<div class="metric"><b>${valid.length?n+'/'+valid.length:'N/A'}</b>Đúng độc lập / lượt hợp lệ</div>
-<div class="metric"><b>14 ngày</b>Discovery dự kiến</div>
-</div>
-<section class="panel"><h2>Lịch khám phá</h2>
-<div class="grid">${[1,3,5,8,10,12,14].map((d,i)=>`
-<div class="metric"><b>${d}</b>
-${['Tiệm chữ','Bếp','Little Chef','Truyện','Thiết kế','Doll Shop','F tổng hợp'][i]}</div>`).join('')}</div>
-<h2>Infographic minh họa</h2>
-${['Tiếng Việt','Toán','Tiếng Anh'].map((s,i)=>`
-<p>${s} · dữ liệu giả ${[3,2,1][i]}/10</p>
-<div class="bar"><span style="width:${[30,20,10][i]}%"></span></div>`).join('')}
-<p class="small">Không dùng biểu đồ giả để đánh giá bé.</p>
-</section>
-<div class="controls">
-<button onclick="exportDemo()">Xuất JSON demo</button>
-<button onclick="clearDemo()">Xóa lượt thử</button>
-<button onclick="home()">Khóa</button>
-</div>
-<p class="small">Đồng bộ Drive chưa bật. Chính sách 90 ngày chi tiết, 12 tháng tổng hợp chưa được thực thi.</p>`;
-}
-function exportDemo(){
-if(!unlocked)return;
-const blob=new Blob([JSON.stringify({
-synthetic:true,schema_version:'1.1',
-exported_at:new Date().toISOString(),events
-},null,2)],{type:'application/json'});
-const a=document.createElement('a');
-a.href=URL.createObjectURL(blob);
-a.download='Jennie_DEMO.json';
-a.click();
-setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-}
-function clearDemo(){
-if(!unlocked)return;
-events=[];dashboard();
-}
-document.getElementById('nav').innerHTML=
-tool('home','home','Về nhà')+
-tool('mute','audio','Tắt tiếng')+
-tool('parent','lock','Góc mẹ');
-document.getElementById('home').onclick=home;
-document.getElementById('parent').onclick=parent;
-document.getElementById('mute').onclick=()=>{
-muted=!muted;silence();
-const b=document.getElementById('mute');
-b.innerHTML=glyph(muted?'mute':'audio');
-b.setAttribute('aria-label',muted?'Bật tiếng':'Tắt tiếng');
-if(!muted&&document.getElementById('audio'))speak();
-};
-document.addEventListener('visibilitychange',()=>{
-if(document.hidden){
-silence();
-if(unlocked)home();
-}
-});
-home();
-</script>
-</body>
-</html>
+let muted=false,answered=false,utterance=null,audioToken=0;
+const rabbit="<svg viewBox=\"0 0 180 190\" role=\"img\" aria-label=\"Thá»\"><defs><radialGradient id=\"fur\"><stop stop-color=\"#fff\"/><stop offset=\"1\" stop-color=\"#f5e9f5\"/></radialGradient><linearGradient id=\"iris\" x2=\"0\" y2=\"1\"><stop stop-color=\"#442b65\"/><stop offset=\"1\" stop-color=\"#aa79d8\"/></linearGradient></defs><ellipse cx=\"90\" cy=\"180\" rx=\"53\" ry=\"7\" fill=\"#bca2cf\" opacity=\".25\"/><g stroke=\"#b49ab9\" stroke-width=\"1.6\" fill=\"url(#fur)\"><g class=\"ear-left\"><ellipse cx=\"55\" cy=\"44\" rx=\"20\" ry=\"40\" transform=\"rotate(-17 55 44)\"/><ellipse cx=\"55\" cy=\"44\" rx=\"11\" ry=\"29\" transform=\"rotate(-17 55 44)\" fill=\"#f7bed5\" stroke=\"none\"/></g><g class=\"ear-right\"><path d=\"M99 60Q92 10 118 12Q151 13 157 51Q158 76 140 73Q125 69 123 40L119 66Z\"/><path d=\"M113 29Q137 23 144 53Q146 62 140 62Q130 53 128 36Z\" fill=\"#f7bed5\" stroke=\"none\"/></g><ellipse cx=\"90\" cy=\"151\" rx=\"44\" ry=\"32\"/><ellipse cx=\"62\" cy=\"171\" rx=\"24\" ry=\"12\"/><ellipse cx=\"118\" cy=\"171\" rx=\"24\" ry=\"12\"/><path d=\"M30 97Q25 61 55 53L62 45 70 51 80 43 89 49 100 43 110 51Q151 52 151 97Q157 135 90 139Q23 135 30 97Z\"/></g><g class=\"rabbit-eye\"><ellipse cx=\"61\" cy=\"91\" rx=\"19\" ry=\"25\" fill=\"url(#iris)\"/><ellipse cx=\"119\" cy=\"91\" rx=\"19\" ry=\"25\" fill=\"url(#iris)\"/><g fill=\"white\"><circle cx=\"55\" cy=\"81\" r=\"8\"/><circle cx=\"113\" cy=\"81\" r=\"8\"/><circle cx=\"68\" cy=\"100\" r=\"4\"/><circle cx=\"126\" cy=\"100\" r=\"4\"/></g></g><g fill=\"#f5a8c5\" opacity=\".75\"><ellipse cx=\"42\" cy=\"114\" rx=\"13\" ry=\"7\"/><ellipse cx=\"138\" cy=\"114\" rx=\"13\" ry=\"7\"/></g><path d=\"M84 111Q90 106 96 111L90 117Z\" fill=\"#d78ca9\"/><path class=\"mouth-rest\" d=\"M90 117Q83 126 77 119M90 117Q97 126 103 119\" fill=\"none\" stroke=\"#926383\" stroke-width=\"2\" stroke-linecap=\"round\"/><ellipse class=\"mouth-talk\" cx=\"90\" cy=\"122\" rx=\"7\" ry=\"5\" fill=\"#a85d82\"/><g stroke=\"#b49ab9\" stroke-width=\"1\"><path d=\"M88 147Q62 125 59 142Q55 161 88 151Z\" fill=\"#f6b8d4\"/><path d=\"M92 147Q118 125 121 142Q125 161 92 151Z\" fill=\"#c9b7ef\"/><path d=\"M64 140L85 148M116 140L95 148\" stroke=\"#fff0bd\" stroke-width=\"5\"/><circle cx=\"90\" cy=\"149\" r=\"7\" fill=\"#b8e2d1\"/></g></svg>";
+const bank={"welcome": ["Aaa! Jen-ni Äáº¿n rá»i! Thá» ÄÃ¢y nÃ¨!", "HÃ´m nay, mÃ¬nh chÆ¡i gÃ¬ ta?", "Jen-ni Æ¡i! MÃ¬nh cÃ¹ng khÃ¡m phÃ¡ nha!", "á»! CÃ³ nhiá»u trÃ² chÆ¡i thÃº vá» láº¯m nÃ¨!"], "correct": ["A ha! Jen-ni tÃ¬m ra rá»i kÃ¬a!", "Wow! Hay quÃ¡ Äi!", "Ã Ã²a! ÄÃºng rá»i nÃ¨!", "Hihi! Jen-ni lÃ m ÄÆ°á»£c rá»i!"], "supported": ["Hihi! Jen-ni lÃ m ÄÆ°á»£c rá»i!"], "incorrect": ["Hmmmâ¦ MÃ¬nh thá»­ cÃ¡ch khÃ¡c nha?", "KhÃ´ng sao ÄÃ¢u nÃ¨!", "MÃ¬nh cá»© tá»« tá»« thÃ´i nha!", "Jen-ni cÃ³ thá» chá»n trÃ² khÃ¡c náº¿u muá»n nÃ¨!"], "observe": ["Jen-ni Æ¡i! MÃ¬nh cÃ¹ng khÃ¡m phÃ¡ nha!"], "help": ["Jen-ni muá»n Thá» giÃºp má»t chÃºt khÃ´ng?", "MÃ¬nh nghe láº¡i má»t láº§n nha!"], "rest": ["MÃ¬nh nghá» má»t chÃºt nha!", "Háº¹n gáº·p láº¡i Jen-ni nha!"], "finish": ["Jen-ni muá»n chÆ¡i tiáº¿p hay nghá» nÃ¨?"], "en_correct": ["Wow! Hay quÃ¡ Äi!", "Ã Ã²a! ÄÃºng rá»i nÃ¨!"]};
+const last={}; function line(k){const a=bank[k];const options=a.filter(x=>x!==last[k]);return last[k]=(options.length?options:a)[Math.floor(Math.random()*(options.length||a.length))]}
+let clip=null; const audioManifest={"vi-VN|Aaa! Jen-ni Äáº¿n rá»i! Thá» ÄÃ¢y nÃ¨!": "audio/HELLO_01.mp3", "vi-VN|HÃ´m nay, mÃ¬nh chÆ¡i gÃ¬ ta?": "audio/HELLO_02.mp3", "vi-VN|Jen-ni Æ¡i! MÃ¬nh cÃ¹ng khÃ¡m phÃ¡ nha!": "audio/HELLO_03.mp3", "vi-VN|á»! CÃ³ nhiá»u trÃ² chÆ¡i thÃº vá» láº¯m nÃ¨!": "audio/HELLO_04.mp3", "vi-VN|Jen-ni cháº¡m vÃ o chá»¯ mÃ  Thá» vá»«a Äá»c nha!": "audio/PLAY_01.mp3", "vi-VN|MÃ¬nh cÃ¹ng Äáº¿m nhá»¯ng quáº£ tÃ¡o nhÃ©!": "audio/PLAY_02.mp3", "vi-VN|Jen-ni chá»n hÃ¬nh nÃ o xáº£y ra trÆ°á»c nha!": "audio/PLAY_03.mp3", "vi-VN|MÃ¬nh tÃ¬m hÃ¬nh giá»ng vá»i hÃ¬nh máº«u nhÃ©!": "audio/PLAY_04.mp3", "vi-VN|Nghe Thá» nÃ³i tiáº¿ng Anh, rá»i chá»n ÄÃºng hÃ¬nh nha!": "audio/PLAY_05.mp3", "vi-VN|Jen-ni chá»n mÃ³n Äá» mÃ¬nh thÃ­ch, rá»i nÃ³i cho Thá» nghe nha!": "audio/PLAY_06.mp3", "vi-VN|MÃ¬nh nghe vÃ  lÃ m Äá»ng tÃ¡c cÃ¹ng Thá» nhÃ©!": "audio/PLAY_07.mp3", "vi-VN|A ha! Jen-ni tÃ¬m ra rá»i kÃ¬a!": "audio/PRAISE_01.mp3", "vi-VN|Wow! Hay quÃ¡ Äi!": "audio/PRAISE_02.mp3", "vi-VN|Ã Ã²a! ÄÃºng rá»i nÃ¨!": "audio/PRAISE_03.mp3", "vi-VN|Hihi! Jen-ni lÃ m ÄÆ°á»£c rá»i!": "audio/PRAISE_04.mp3", "vi-VN|á»! Jen-ni quan sÃ¡t ká»¹ ghÃª!": "audio/PRAISE_05.mp3", "vi-VN|Tuyá»t quÃ¡! MÃ¬nh khÃ¡m phÃ¡ tiáº¿p nha!": "audio/PRAISE_06.mp3", "vi-VN|Aaa! Jen-ni nhá» ÄÆ°á»£c rá»i nÃ¨!": "audio/PRAISE_07.mp3", "vi-VN|Hay quÃ¡! Jen-ni ÄÃ£ tÃ¬m ra cÃ¡ch rá»i!": "audio/PRAISE_08.mp3", "vi-VN|Hmmmâ¦ MÃ¬nh thá»­ cÃ¡ch khÃ¡c nha?": "audio/CARE_01.mp3", "vi-VN|KhÃ´ng sao ÄÃ¢u nÃ¨!": "audio/CARE_02.mp3", "vi-VN|Jen-ni muá»n Thá» giÃºp má»t chÃºt khÃ´ng?": "audio/CARE_03.mp3", "vi-VN|MÃ¬nh cá»© tá»« tá»« thÃ´i nha!": "audio/CARE_04.mp3", "vi-VN|Jen-ni cÃ³ thá» chá»n trÃ² khÃ¡c náº¿u muá»n nÃ¨!": "audio/CARE_05.mp3", "vi-VN|Jen-ni nhÃ¬n chá» Thá» chá» nÃ¨!": "audio/HINT_01.mp3", "vi-VN|MÃ¬nh nghe láº¡i má»t láº§n nha!": "audio/HINT_02.mp3", "vi-VN|Thá» lÃ m máº«u trÆ°á»c nhÃ©!": "audio/HINT_03.mp3", "vi-VN|Jen-ni thá»­ nhÃ¬n ká»¹ hÆ¡n má»t chÃºt nha!": "audio/HINT_04.mp3", "vi-VN|MÃ¬nh nghá» má»t chÃºt nha!": "audio/REST_01.mp3", "vi-VN|Jen-ni muá»n chÆ¡i tiáº¿p hay nghá» nÃ¨?": "audio/REST_02.mp3", "vi-VN|MÃ¬nh vÆ°Æ¡n vai cho thoáº£i mÃ¡i nha!": "audio/REST_03.mp3", "vi-VN|HÃ´m nay mÃ¬nh chÆ¡i tá»i ÄÃ¢y nha!": "audio/BYE_01.mp3", "vi-VN|Bye bye, Jen-ni!": "audio/BYE_02.mp3", "vi-VN|Háº¹n gáº·p láº¡i Jen-ni nha!": "audio/BYE_03.mp3", "vi-VN|Jen-ni Æ¡i! Cháº¡m vÃ o chá»¯ A nha!": "audio/QUESTION_01.mp3", "vi-VN|BÃ¢y giá», mÃ¬nh tÃ¬m chá»¯ M nhÃ©!": "audio/QUESTION_02.mp3", "vi-VN|á»! CÃ³ bao nhiÃªu quáº£ tÃ¡o váº­y ta?": "audio/QUESTION_03.mp3", "vi-VN|MÃ¬nh Äáº¿m tá»«ng quáº£ tÃ¡o nha! CÃ³ táº¥t cáº£ bao nhiÃªu quáº£?": "audio/QUESTION_04.mp3", "vi-VN|MÃ¬nh rá»­a quáº£, cáº¯t quáº£, rá»i Än quáº£. Jen-ni chá»n viá»c mÃ¬nh lÃ m Äáº§u tiÃªn nha!": "audio/QUESTION_05.mp3", "vi-VN|Jen-ni tÃ¬m hÃ¬nh trÃ²n giÃºp Thá» nha!": "audio/QUESTION_06.mp3", "vi-VN|CÃ²n hÃ¬nh vuÃ´ng á» ÄÃ¢u ta?": "audio/QUESTION_07.mp3", "en-US|Show me the apple!": "audio/QUESTION_08.mp3", "en-US|Show me the cup!": "audio/QUESTION_09.mp3", "en-US|What do you want?": "audio/QUESTION_10.mp3", "en-US|Clap your hands!": "audio/QUESTION_11.mp3", "en-US|Letâs dance!": "audio/QUESTION_12.mp3"};
+function silence(){audioToken++;app.classList.remove('rabbit-speaking','rabbit-happy','rabbit-care','rabbit-curious');if(clip){clip.pause();clip=null}if('speechSynthesis'in window)speechSynthesis.cancel();utterance=null}
+function say(text,lang='vi-VN'){silence();if(muted)return;const token=audioToken;const src=audioManifest[lang+'|'+text];if(!src){browserSay(text,lang,token);return}const a=new Audio(src);clip=a;a.onplaying=()=>{if(token===audioToken)app.classList.add('rabbit-speaking')};a.onended=()=>{if(token===audioToken)app.classList.remove('rabbit-speaking')};let failed=false;const fail=()=>{if(failed||token!==audioToken)return;failed=true;a.pause();browserSay(text,lang,token)};a.onerror=fail;a.play().catch(fail)}
+function browserSay(text,lang,token){if(muted||token!==audioToken)return;const status=document.querySelector('#audioStatus');if(!('speechSynthesis'in window)){if(status)status.textContent='KhÃ´ng cÃ³ giá»ng Äá»c. Máº¹ há» trá»£ Jennie nhÃ©.';return}const u=new SpeechSynthesisUtterance(lang==='vi-VN'?text.replace(/Jennie/g,'Je-ni'):text);utterance=u;u.lang=lang;u.rate=.88;u.pitch=1.12;const voices=speechSynthesis.getVoices();const voice=voices.find(v=>v.lang.toLowerCase()===lang.toLowerCase())||voices.find(v=>v.lang.toLowerCase().startsWith(lang.slice(0,2)));if(voice)u.voice=voice;else if(voices.length){if(status)status.textContent='Thiáº¿u giá»ng '+lang+'. Máº¹ kiá»m tra cÃ i Äáº·t.';return}u.onerror=()=>{if(token===audioToken&&status)status.textContent='ChÆ°a phÃ¡t ÄÆ°á»£c. Báº¥m loa Äá» nghe láº¡i.'};u.onend=()=>{if(token===audioToken)app.classList.remove('rabbit-speaking')};u.onstart=()=>{if(token!==audioToken)return;app.classList.add('rabbit-speaking');if(token===audioToken&&status)status.textContent=''};speechSynthesis.speak(u)}
+function lock(){unlocked=false;clearTimeout(timer)}
+function home(){lock();silence();app.innerHTML=`<section class="hero"><div><h1>ChÃ o Jennie!</h1>${tool('welcome','audio','Nghe lá»i chÃ o')}<p id="audioStatus" class="audioStatus"></p></div>${rabbit}</section><div class="grid">${games.map((x,i)=>`<button class="tile" style="--c:${x.color}" data-game="${i}" aria-label="${x.name}">${svg(x.icon)}<strong>${x.name}</strong></button>`).join('')}</div>${tool('rest','pause','Nghá»')}`;app.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>start(+b.dataset.game));app.querySelector('#rest').onclick=rest;app.querySelector('#welcome').onclick=()=>say(line('welcome'))}
+function rest(){lock();silence();app.innerHTML=`<section class="panel startscreen">${svg('house')}<h1>Háº¹n gáº·p láº¡i nhÃ©!</h1>${tool('back','home','Vá» nhÃ ')}</section>`;app.querySelector('#back').onclick=home;say(line('rest'))}
+function start(i){g=games[i];idx=0;session=uid();newQ()}
+function newQ(){started=Date.now();hinted=false;answered=false;op=uid();render();speak()}
+function speak(){const ids={G03:[1,2],G01:[3,4],G04:[5],G05:[6,7],EG02:[8,9],EG01:[10],EG04:[11]};const n=ids[g.id][idx];say(questionAudio[n-1],g.id.startsWith("EG")?"en-US":"vi-VN")}
+const questionAudio=["Jen-ni Æ¡i! Cháº¡m vÃ o chá»¯ A nha!", "BÃ¢y giá», mÃ¬nh tÃ¬m chá»¯ M nhÃ©!", "á»! CÃ³ bao nhiÃªu quáº£ tÃ¡o váº­y ta?", "MÃ¬nh Äáº¿m tá»«ng quáº£ tÃ¡o nha! CÃ³ táº¥t cáº£ bao nhiÃªu quáº£?", "MÃ¬nh rá»­a quáº£, cáº¯t quáº£, rá»i Än quáº£. Jen-ni chá»n viá»c mÃ¬nh lÃ m Äáº§u tiÃªn nha!", "Jen-ni tÃ¬m hÃ¬nh trÃ²n giÃºp Thá» nha!", "CÃ²n hÃ¬nh vuÃ´ng á» ÄÃ¢u ta?", "Show me the apple!", "Show me the cup!", "What do you want?", "Clap your hands!", "Letâs dance!"];
+function render(){const q=g.q[idx];app.innerHTML=`<section class="panel"><div class="small">${g.name} Â· ${idx+1}/${g.q.length}</div><div class="prompt"><div style="width:78px;flex-shrink:0">${rabbit}</div>${tool('audio','audio','Nghe láº¡i')}<h2>${q[0]}</h2></div><p id="audioStatus" class="audioStatus" role="status"></p>${q[3]?`<div class="choices">${Array.from({length:q[4]},()=>`<div style="width:75px">${svg(q[3])}</div>`).join('')}</div>`:''}<div class="choices">${q[1].map((x,i)=>`<button class="choice" data-answer="${i}" aria-label="${x}">${icons[x]?svg(x):x}</button>`).join('')}</div><p id="feedback" class="feedback" aria-live="polite"></p><div class="controls">${tool('hint','help','GiÃºp con')}${tool('skip','skip','Bá» qua')}${tool('stop','pause','Nghá»')}</div></section>`;app.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>answer(+b.dataset.answer));app.querySelector('#audio').onclick=speak;app.querySelector('#hint').onclick=()=>{if(answered)return;hinted=true;app.querySelector('#feedback').textContent='Jennie cÃ³ thá» nghe láº¡i hoáº·c nhá» máº¹ giÃºp.';say(line('help'));app.classList.add('rabbit-curious')};app.querySelector('#skip').onclick=()=>{if(answered)return;answered=true;record('skipped');next()};app.querySelector('#stop').onclick=()=>{if(!answered){answered=true;record('skipped')}rest()}}
+function record(outcome){events.push({synthetic:true,event_id:uid(),session_id:session,opportunity_id:op,local_date:new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'}),activity_id:g.id,activity_version:'1.0-rc1',skill_id:g.skill,attempt_index:1,phase:'initial',support_level:hinted?'light':'none',outcome,response_mode:g.observe?'parent_required':'selection',context:'app',observer:'app',schema_version:'1.1',recorded_at:new Date().toISOString(),difficulty:'unknown',active_seconds:null,voluntary:'unknown',evidence_kind:'direct',revisit_of_opportunity_id:null,transfer_context:null});write(STORE,events)}
+function answer(i){if(answered)return;answered=true;const q=g.q[idx];record(g.observe?'not_observed':i===q[2]?'correct':'incorrect');app.querySelectorAll('[data-answer]').forEach(b=>b.disabled=true);app.querySelector('#skip').disabled=true;app.querySelector('#hint').disabled=true;app.querySelector('#stop').onclick=rest;app.querySelector('#feedback').textContent=g.observe?line('observe'):i===q[2]?line(hinted?'supported':g.id.startsWith('EG')?'en_correct':'correct'):line('incorrect');const b=document.createElement('button');b.innerHTML=glyph('next');b.setAttribute('aria-label','Tiáº¿p tá»¥c');b.className='tool primary';say(app.querySelector('#feedback').textContent,'vi-VN');if(!g.observe&&i===q[2])app.classList.add('rabbit-happy');else if(!g.observe)app.classList.add('rabbit-care');b.onclick=next;app.querySelector('#feedback').after(b)}
+function next(){silence();if(++idx<g.q.length)newQ();else{app.innerHTML='<section class="panel"><h1>MÃ¬nh khÃ¡m phÃ¡ xong rá»i!</h1><p>Jennie muá»n nghá» hay vá» nhÃ  chá»n trÃ² khÃ¡c?</p><div class="controls"><button class="tool" id="back" aria-label="Vá» nhÃ ">â</button><button class="tool" id="rest" aria-label="Nghá»"></button></div></section>';app.querySelector('#back').onclick=home;app.querySelector('#rest').onclick=rest;app.querySelector('#back').innerHTML=glyph('home');app.querySelector('#rest').innerHTML=glyph('pause');say(line('finish'))}}
+function parent(){silence();if(unlocked)return dashboard();const saved=read(AUTH,null);app.innerHTML=`<section class="panel"><h2>Khu vá»±c phá»¥ huynh</h2><p class="notice">${saved?'Nháº­p máº­t kháº©u':'Táº¡o máº­t kháº©u GIáº¢ tá»i thiá»u 10 kÃ½ tá»± (khÃ´ng dÃ¹ng máº­t kháº©u tháº­t)'}. KhÃ³a cá»¥c bá», khÃ´ng báº£o vá» trÆ°á»c ngÆ°á»i cÃ³ quyá»n sá»­a trÃ¬nh duyá»t. Chá» dá»¯ liá»u giáº£ láº­p.</p><form id="gate"><input id="pin" type="password" minlength="10" required autocomplete="${saved?'current-password':'new-password'}"><button class="primary">${saved?'Má»':'Táº¡o máº­t kháº©u'}</button></form><p id="err" role="alert"></p></section>`;app.querySelector('#gate').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget,err=app.querySelector('#err'),button=form.querySelector('button');if(Date.now()<blocked){err.textContent='Thá»­ láº¡i sau 5 phÃºt.';return}button.disabled=true;try{if(!crypto.subtle)throw Error('Cáº§n HTTPS hoáº·c localhost');const password=form.querySelector('#pin').value;const salt=saved?saved.salt:Array.from(crypto.getRandomValues(new Uint8Array(16)));const hash=await digest(password,salt);if(!form.isConnected||document.hidden)return;if(saved&&hash!==saved.hash){if(++failures>=5){blocked=Date.now()+300000;write('jdh-auth-block',blocked);failures=0}write('jdh-auth-fail',failures);err.textContent='Máº­t kháº©u chÆ°a ÄÃºng.';return}if(!saved&&!write(AUTH,{salt,hash}))throw Error('KhÃ´ng lÆ°u ÄÆ°á»£c máº­t kháº©u');failures=0;write('jdh-auth-fail',0);write('jdh-auth-block',0);unlocked=true;timer=setTimeout(()=>{lock();home()},300000);dashboard()}catch(e){err.textContent=e.message}finally{button.disabled=false}}}
+function summarize(rows){const unique=[...new Map(rows.filter(e=>e.synthetic===true).map(e=>[e.opportunity_id,e])).values()];const valid=unique.filter(e=>['correct','incorrect','partial'].includes(e.outcome)&&['none','light','model'].includes(e.support_level));return {total:unique.length,valid:valid.length,independent:valid.filter(e=>e.outcome==='correct'&&e.support_level==='none').length,supported:valid.filter(e=>e.outcome==='correct'&&['light','model'].includes(e.support_level)).length,skipped:unique.filter(e=>e.outcome==='skipped').length,unobserved:unique.filter(e=>e.outcome==='not_observed').length,sessions:new Set(valid.map(e=>e.session_id)).size};}
+function archiveDemo(){const cutoff=new Date();cutoff.setMonth(cutoff.getMonth()-12);const archive=read('jdh08-daily',{});for(const day of new Set(events.map(e=>e.local_date))){archive[day]=summarize(events.filter(e=>e.local_date===day));}for(const day of Object.keys(archive))if(day<cutoff.toISOString().slice(0,10))delete archive[day];write('jdh08-daily',archive);return archive;}
+function dashboard(){if(!unlocked)return parent();const m=summarize(events),archive=archiveDemo();const ratio=(n,d)=>d?n+'/'+d:'N/A';const bar=(label,n,d)=>`<div class="reportrow"><span>${label}</span><b>${ratio(n,d)}</b><div class="track"><i style="width:${d?100*n/d:0}%"></i></div></div>`;app.innerHTML=`<h1>GÃ³c cá»§a máº¹</h1><p class="notice">CHáº¾ Äá» THá»¬ NGHIá»M Â· KhÃ´ng pháº£i káº¿t quáº£ há»c táº­p cá»§a Jennie.</p><div class="grid"><div class="metric"><b>${m.total}</b>CÆ¡ há»i thá»­</div><div class="metric"><b>${m.sessions}</b>PhiÃªn cÃ³ dá»¯ liá»u há»£p lá»</div><div class="metric"><b>${m.skipped}</b>Bá» qua</div></div><section class="panel"><h2>Cháº¥t lÆ°á»£ng báº±ng chá»©ng</h2>${bar('K01 Â· ÄÃºng Äá»c láº­p',m.independent,m.valid)}${bar('K02 Â· ÄÃºng cÃ³ há» trá»£',m.supported,m.valid)}<p>${m.unobserved} lÆ°á»£t chÆ°a quan sÃ¡t ÄÆ°á»£c. Bá» qua khÃ´ng tÃ­nh sai.</p><p>${m.valid<5||m.sessions<2?'ChÆ°a Äá»§ cÆ¡ há»i hoáº·c phiÃªn Äá» nháº­n xÃ©t xu hÆ°á»ng.':'CÃ³ dá»¯ liá»u demo Äá» rÃ  soÃ¡t; khÃ´ng suy ra nÄng lá»±c.'}</p><div class="grid"><div class="metric"><b>N/A</b>K03 Â· Ghi nhá»</div><div class="metric"><b>N/A</b>K04 Â· Váº­n dá»¥ng</div></div><p class="small">ChÆ°a cÃ³ nhiá»m vá»¥ láº·p láº¡i liÃªn káº¿t hoáº·c bá»i cáº£nh má»i ÄÆ°á»£c xÃ¡c nháº­n.</p></section><section class="panel"><h2>KhÃ¡m phÃ¡ 14 ngÃ y Â· káº¿ hoáº¡ch</h2><div class="grid">${[1,3,5,8,10,12,14].map((d,i)=>`<div class="metric"><b>${d}</b>${['Tiá»m chá»¯','Báº¿p','Little Chef','Truyá»n','Thiáº¿t káº¿','Doll Shop','F tá»ng há»£p'][i]}</div>`).join('')}</div><h2>NhÃ³m ká»¹ nÄng</h2>${['TV','TO','EN'].map(prefix=>{const r=summarize(events.filter(e=>e.skill_id.startsWith(prefix)));return bar(prefix,r.independent,r.valid)}).join('')}<h2>Lá»ch sá»­ tá»ng há»£p demo</h2><p>${Object.keys(archive).length} ngÃ y cÃ³ báº£n tá»ng há»£p cá»¥c bá». Giá»¯ tá»i Äa 12 thÃ¡ng khi má» bÃ¡o cÃ¡o.</p><p class="small">KhÃ´ng pháº£i bÃ¡o cÃ¡o tiáº¿n bá»; chÆ°a cÃ³ dá»¯ liá»u ngoÃ i app.</p></section><div class="controls"><button id="export">Xuáº¥t JSON demo</button><button id="sync">Äá»ng bá» Drive demo</button><button id="clear">XÃ³a lÆ°á»£t thá»­</button><button id="close">KhÃ³a</button></div><p class="small">KhÃ´ng cÃ³ káº¿t ná»i Drive. Dá»¯ liá»u chá» á» RAM vÃ  máº¥t khi táº£i láº¡i.</p>`;app.querySelector('#export').hidden=true;app.querySelector('#sync').hidden=true;app.querySelector('#export').onclick=()=>{if(!unlocked)return;const now=new Date(),version=read('jdh06-version',0)+1;write('jdh06-version',version);const stamp=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Ho_Chi_Minh',dateStyle:'short',timeStyle:'medium'}).format(now).replace(' ','_').replaceAll(':','-');const blob=new Blob([JSON.stringify({synthetic:true,schema_version:'1.1',export_id:uid(),device_id:device,exported_at:now.toISOString(),timezone:'Asia/Ho_Chi_Minh',version,events,daily_summaries:archiveDemo()},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`Jennie_DEMO_${stamp}_v${String(version).padStart(4,'0')}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};app.querySelector('#sync').onclick=syncDemo;app.querySelector('#clear').onclick=()=>{if(confirm('XÃ³a toÃ n bá» lÆ°á»£t thá»­?')){events=[];write(STORE,events);write("jdh08-daily",{});dashboard()}};app.querySelector('#close').onclick=home}
+for(const [id,k] of [['home','home'],['parent','lock'],['mute','audio']]){const b=document.getElementById(id);b.className='tool';b.innerHTML=glyph(k)}document.getElementById('mute').onclick=()=>{muted=!muted;silence();const b=document.getElementById('mute');b.innerHTML=glyph(muted?'mute':'audio');b.setAttribute('aria-label',muted?'Báº­t tiáº¿ng':'Táº¯t tiáº¿ng');if(!muted&&document.getElementById('audio'))speak()};document.querySelector('#home').onclick=home;document.querySelector('#parent').onclick=parent;document.addEventListener('visibilitychange',()=>{if(document.hidden){silence();if(unlocked){lock();home()}}});
+const discoveryPlan={1:['G03'],3:['G01'],5:['EG02'],8:['G04','G03'],10:['G05','G01'],12:['EG01','EG02'],14:[]};
+let discoveryDay=0, discoveryQueue=[], discoveryStart=0;
+const baseHome=home,baseStart=start,baseNext=next,baseRecord=record,baseDashboard=dashboard,baseSpeak=speak;
+function dayKey(){return new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'})}
+function elapsedDays(a,b){return (Date.parse(b)-Date.parse(a))/86400000}
+function linkedEvidence(rows,kind){return rows.filter(e=>e.synthetic===true&&e[kind]&&e.outcome==='correct'&&e.support_level==='none')}
+function discoveryMenu(){lock();silence();app.innerHTML='<section class="panel"><h2>KhÃ¡m phÃ¡ 14 ngÃ y Â· DEMO</h2><p>Chá»n buá»i thá»­ nghiá»m. KhÃ´ng cáº§n há»c bÃ¹.</p><div class="grid">'+Object.keys(discoveryPlan).map(d=>`<button class="tile" data-day="${d}">${d}<small>NgÃ y ${d}</small></button>`).join('')+'</div>'+tool('back','home','Vá» nhÃ ')+'</section>';app.querySelector('#back').onclick=home;app.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{const d=+b.dataset.day;if(d===14){parent();return}discoveryDay=d;discoveryQueue=[...discoveryPlan[d]];discoveryStart=Date.now();launchDiscovery()})}
+function launchDiscovery(){if(!discoveryQueue.length||Date.now()-discoveryStart>=900000){home();return}baseStart(games.findIndex(x=>x.id===discoveryQueue.shift()))}
+home=function(){discoveryDay=0;discoveryQueue=[];baseHome();const b=document.createElement('button');b.className='tile';b.innerHTML=svg('book')+'<strong>KhÃ¡m phÃ¡ 14 ngÃ y</strong>';b.onclick=discoveryMenu;app.querySelector('.grid').prepend(b)};
+start=function(i){discoveryDay=0;discoveryQueue=[];baseStart(i)};
+next=function(){if(discoveryDay&&Date.now()-discoveryStart>=900000){rest();return}if(discoveryDay&&idx+1>=g.q.length&&discoveryQueue.length){silence();app.innerHTML='<section class="panel"><h2>ChÆ¡i tiáº¿p hay nghá»?</h2>'+tool('continue','play','ChÆ¡i tiáº¿p')+tool('rest','pause','Nghá»')+'</section>';app.querySelector('#continue').onclick=launchDiscovery;app.querySelector('#rest').onclick=rest;return}baseNext()};
+record=function(outcome){baseRecord(outcome);const e=events.at(-1);e.discovery_day=discoveryDay||null;e.item_id=g.id+'-'+idx;e.active_seconds=null;e.revisit_of_opportunity_id=null; if(discoveryDay&&[8,10,12].includes(discoveryDay)){const previous=events.slice(0,-1).reverse().find(x=>x.synthetic===true&&x.item_id===e.item_id&&x.session_id!==e.session_id&&x.outcome==='correct'&&x.support_level==='none'&&elapsedDays(x.local_date,e.local_date)>=2&&elapsedDays(x.local_date,e.local_date)<=7);if(previous)e.revisit_of_opportunity_id=previous.opportunity_id}write(STORE,events)};
+dashboard=function(){baseDashboard();if(!unlocked)return;const rows=events.filter(e=>e.synthetic===true&&e.revisit_of_opportunity_id&&['correct','incorrect','partial'].includes(e.outcome)&&e.support_level==='none');const section=document.createElement('section');section.className='panel';section.innerHTML=`<h2>Discovery Â· báº±ng chá»©ng thá»­ nghiá»m</h2><p>Ghi nhá» Äá»c láº­p (2â7 ngÃ y): ${rows.length?rows.filter(e=>e.outcome==='correct').length+'/'+rows.length:'N/A'}</p><p>Váº­n dá»¥ng: N/A â chÆ°a cÃ³ nhiá»m vá»¥ bá»i cáº£nh má»i ÄÆ°á»£c xÃ¡c nháº­n.</p><p>KhÃ´ng suy ra nÄng lá»±c tá»« dá»¯ liá»u demo. CÃ¡c ngÃ y lÃ  lá»±a chá»n thá»§ cÃ´ng, khÃ´ng pháº£i lá»ch báº¯t buá»c.</p>`;app.append(section)};
+document.querySelector("#home").onclick=home;home();
+
+function syncDemo(){alert('Äá»ng bá» bá» táº¯t trong báº£n kiá»m thá»­.')}
+// RC1: enforce discovery time and cancel stale sessions.
+const rcHome=home,rcRest=rest,rcParent=parent,rcRender=render,rcRecord=record,rcDashboard=dashboard;
+function resetDiscovery(){discoveryDay=0;discoveryQueue=[];discoveryStart=0}
+home=function(){resetDiscovery();rcHome()};rest=function(){resetDiscovery();rcRest()};parent=function(){resetDiscovery();rcParent()};
+document.querySelector('#home').onclick=home;document.querySelector('#parent').onclick=parent;
+setInterval(()=>{if(discoveryDay&&discoveryStart&&Date.now()-discoveryStart>=900000){if(document.querySelector('[data-answer]')&&!answered){answered=true;record('skipped')}rest()}},500);
+render=function(){rcRender();const h=app.querySelector('#hint');h.onclick=()=>{if(answered)return;hinted=true;const q=g.q[idx];if(!g.observe){const b=app.querySelector(`[data-answer="${q[2]}"]`);b.style.outline='4px solid #76558e';b.style.outlineOffset='3px';say('Jen-ni nhÃ¬n chá» Thá» chá» nÃ¨!')}else say('Thá» lÃ m máº«u trÆ°á»c nhÃ©!');app.querySelector('#feedback').textContent=g.observe?'Máº¹ cÃ³ thá» lÃ m máº«u náº¿u bÃ© muá»n.':'Thá» chá» má»t lá»±a chá»n Äá» mÃ¬nh thá»­ nhÃ©.';};};
+record=function(outcome){rcRecord(outcome);archiveDemo()};
+// Parent observations are synthetic, not direct app evidence.
+dashboard=function(){rcDashboard();if(!unlocked)return;const section=document.createElement('section');section.className='panel';section.innerHTML=`<h2>Quan sÃ¡t ngoÃ i app Â· DEMO</h2><p>Chá» ngÆ°á»i lá»n nháº­p tÃ¬nh huá»ng giáº£ láº­p, khÃ´ng nháº­p thÃ´ng tin tháº­t cá»§a bÃ©.</p><label>Ká»¹ nÄng <select id="obsSkill"><option>EN-S03</option><option>EN-L02</option><option>TO02</option><option>TV03</option></select></label> <label>Káº¿t quáº£ <select id="obsOutcome"><option value="not_observed">ChÆ°a quan sÃ¡t</option><option value="correct">Thá»±c hiá»n ÄÆ°á»£c</option><option value="partial">Má»t pháº§n</option><option value="incorrect">ChÆ°a thá»±c hiá»n ÄÆ°á»£c</option><option value="skipped">Bá» qua</option></select></label> <label>Há» trá»£ <select id="obsSupport"><option value="unknown">KhÃ´ng rÃµ</option><option value="none">KhÃ´ng há» trá»£</option><option value="light">Gá»£i Ã½</option><option value="model">LÃ m máº«u</option><option value="adult_done">NgÆ°á»i lá»n lÃ m há»</option></select></label><button id="obsSave">LÆ°u quan sÃ¡t demo</button><p id="obsStatus" role="status"></p>`;app.append(section);section.querySelector('#obsSave').onclick=()=>{if(!unlocked)return;const now=new Date();const e={synthetic:true,event_id:uid(),session_id:uid(),opportunity_id:uid(),local_date:dayKey(),activity_id:'OFFLINE-DEMO',activity_version:'1.0-rc1',skill_id:section.querySelector('#obsSkill').value,attempt_index:1,phase:'initial',support_level:section.querySelector('#obsSupport').value,outcome:section.querySelector('#obsOutcome').value,response_mode:'parent_observation',context:'offline',observer:'parent',schema_version:'1.1',recorded_at:now.toISOString(),difficulty:'unknown',active_seconds:null,voluntary:'unknown',evidence_kind:'parent_observed',revisit_of_opportunity_id:null,transfer_context:null};if(!write(STORE,[...events,e])){section.querySelector('#obsStatus').textContent='KhÃ´ng lÆ°u ÄÆ°á»£c.';return}events.push(e);archiveDemo();dashboard()}};
+</script></html>
